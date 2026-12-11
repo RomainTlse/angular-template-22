@@ -8,8 +8,14 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",
-    "prepare": "husky",
-    "commit": "czg"
+    "lint:fix": "ng lint --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:ci": "ng test --watch=false",
+    "build:prod": "ng build --configuration production",
+    "commit": "czg",
+    "commitlint": "commitlint",
+    "prepare": "husky"
   },
   "lint-staged": {
     "*.{ts,js,mjs,cjs,html}": [
