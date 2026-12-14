@@ -4,12 +4,12 @@ on:
   pull_request:
     branches:
       - main
-      - staging
+      - develop
 
   push:
     branches:
       - main
-      - staging
+      - develop
 
 permissions:
   contents: read
