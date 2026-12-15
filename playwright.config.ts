@@ -1,0 +1,55 @@
+import { defineConfig, devices } from '@playwright/test';
+
+export default defineConfig({
+  // Répertoire contenant les tests E2E
+  testDir: './tests',
+
+  // Exécution parallèle des tests
+  fullyParallel: true,
+
+  // Empêche l'utilisation accidentelle de test.only en CI
+  forbidOnly: !!process.env['CI'],
+
+  // Deux nouvelles tentatives en CI uniquement
+  retries: process.env['CI'] ? 2 : 0,
+
+  // Un seul worker en CI pour améliorer la stabilité
+  workers: process.env['CI'] ? 1 : undefined,
+
+  // Durée maximale de l'ensemble des tests en CI : 20 minutes
+  globalTimeout: process.env['CI'] ? 20 * 60 * 1000 : 0,
+
+  // Rapports adaptés à l'environnement
+  reporter: process.env['CI'] ? [['list'], ['html', { open: 'never' }]] : 'html',
+
+  // Configuration commune aux navigateurs
+  use: {
+    baseURL: 'http://localhost:4200',
+
+    // Trace lors de la première nouvelle tentative
+    trace: 'on-first-retry',
+
+    // Capture d'écran uniquement en cas d'échec
+    screenshot: 'only-on-failure',
+  },
+
+  // Navigateurs utilisés pour les tests E2E
+  projects: [
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'] },
+    },
+  ],
+
+  // Démarrage automatique du serveur Angular
+  webServer: {
+    command: 'npm run start',
+    url: 'http://localhost:4200',
+    reuseExistingServer: !process.env['CI'],
+    timeout: 120_000,
+  },
+});
