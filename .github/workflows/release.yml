@@ -1,0 +1,99 @@
+name: Semantic Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Simuler la publication sans créer de release'
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Publish GitHub Release
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify main HEAD
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          CURRENT_SHA=$(git ls-remote origin refs/heads/main | cut -f1)
+
+          if [ "$EXPECTED_SHA" != "$CURRENT_SHA" ]; then
+            echo "::error::main has changed since the workflow started."
+            exit 1
+          fi
+
+      - name: Verify CI workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          for workflow in quality.yml playwright.yml; do
+            conclusion=$(
+              gh api \
+                "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$SHA&event=push&per_page=100" \
+                --jq '.workflow_runs[0].conclusion // ""'
+            )
+
+            echo "$workflow: ${conclusion:-missing}"
+
+            if [ "$conclusion" != "success" ]; then
+              echo "::error::$workflow has not passed for commit $SHA"
+              exit 1
+            fi
+          done
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Semantic Release dry-run
+        if: inputs.dry_run
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npx semantic-release --dry-run
+
+      - name: Publish GitHub Release
+        if: ${{ !inputs.dry_run }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          CURRENT_SHA=$(git ls-remote origin refs/heads/main | cut -f1)
+
+          if [ "$GITHUB_SHA" != "$CURRENT_SHA" ]; then
+            echo "::error::main changed before publication."
+            exit 1
+          fi
+
+          npx semantic-release
