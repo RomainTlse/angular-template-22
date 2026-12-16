@@ -21,10 +21,12 @@ export default {
       '@semantic-release/release-notes-generator',
       {
         preset: 'angular',
-
         linkCompare: false,
         linkReferences: false,
-
+        parserOpts: {
+          referenceActions: [],
+          issuePrefixes: [],
+        },
         writerOpts: {
           commitsSort: ['scope', 'subject'],
         },
