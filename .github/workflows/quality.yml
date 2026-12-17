@@ -45,6 +45,9 @@ jobs:
       - name: Stylelint
         run: npm run lint:styles
 
+      - name: Knip
+        run: npm run knip
+
       - name: TypeScript typecheck
         run: npm run typecheck
 
