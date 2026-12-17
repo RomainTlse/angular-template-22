@@ -1,59 +1,162 @@
-# AngularTemplateV22
+# Angular Template v22
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.7.
+Template de démarrage pour applications **Angular 22**, avec une architecture organisée par fonctionnalités et une chaîne de qualité automatisée.
 
-## Development server
+> Ce dépôt est un socle de développement. Les dossiers réservés à de futures fonctionnalités ne constituent pas des implémentations prêtes à l'emploi.
 
-To start a local development server, run:
+## Prérequis
 
-```bash
-ng serve
-```
+- **Node.js 24** (version utilisée dans la CI)
+- **npm 11.13.0** (version déclarée dans `package.json`)
+- Git
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Installation et démarrage
 
 ```bash
-ng generate component component-name
+npm ci
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Ouvrir <http://localhost:4200/>. `npm ci` installe les dépendances selon `package-lock.json`.
+
+Pour générer un composant :
 
 ```bash
-ng generate --help
+npx ng generate component features/example/pages/example
 ```
 
-## Building
+Pour consulter les générateurs disponibles : `npx ng generate --help`.
 
-To build the project run:
+## Architecture
+
+```text
+src/
+├── app/
+│   ├── app.ts / app.html / app.sass
+│   ├── app.config.ts
+│   ├── app.routes.ts
+│   ├── core/
+│   │   ├── auth/                 # Réservé à l'authentification
+│   │   ├── layout/main-layout/   # Layout principal
+│   │   └── utils/                # Utilitaires transverses
+│   ├── features/
+│   │   └── home/pages/home/      # Fonctionnalité d'accueil
+│   └── shared/
+│       ├── components/
+│       ├── directives/
+│       ├── models/
+│       ├── pipes/
+│       └── services/
+├── index.html
+├── main.ts
+└── styles.sass
+```
+
+- **`core/`** : infrastructure et éléments globaux de l'application.
+- **`features/`** : fonctionnalités regroupées par domaine.
+- **`shared/`** : éléments réutilisables entre fonctionnalités.
+- Les dossiers vides constituent des emplacements prévus pour les développements futurs.
+- Les tests unitaires sont colocalisés avec les composants (`*.spec.ts`). Les tests E2E sont dans `tests/`.
+
+## Commandes npm
+
+| Commande                | Fonction                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------- |
+| `npm start`             | Serveur Angular local                                                           |
+| `npm run build`         | Build Angular standard                                                          |
+| `npm run build:prod`    | Build de production                                                             |
+| `npm run watch`         | Build développement en mode surveillance                                        |
+| `npm run typecheck`     | Build Angular de développement (inclut la compilation, pas seulement le typage) |
+| `npm test`              | Tests unitaires Angular/Vitest                                                  |
+| `npm run test:ci`       | Tests unitaires sans surveillance                                               |
+| `npm run test:coverage` | Tests unitaires avec couverture                                                 |
+| `npm run test:e2e`      | Tests Playwright                                                                |
+| `npm run lint`          | ESLint via Angular CLI                                                          |
+| `npm run lint:fix`      | Correction ESLint lorsque possible                                              |
+| `npm run lint:styles`   | Stylelint sur CSS, SCSS et Sass                                                 |
+| `npm run format`        | Formatage Prettier                                                              |
+| `npm run format:check`  | Vérification Prettier                                                           |
+| `npm run knip`          | Recherche de code et dépendances inutilisés                                     |
+| `npm run audit`         | Audit npm des dépendances de production (niveau high+)                          |
+| `npm run audit:full`    | Audit npm complet (niveau high+)                                                |
+| `npm run commit`        | Assistant interactif de commit (`czg`)                                          |
+| `npm run commitlint`    | Lance Commitlint (nécessite un message en entrée)                               |
+
+## Tests
+
+### Unitaires : Vitest
 
 ```bash
-ng build
+npm run test:ci
+npm run test:coverage
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+La couverture est générée sous `coverage/` ; le workflow qualité publie l'artefact de couverture. Les seuils éventuels sont définis dans la configuration de tests, et non dans ce document.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### End-to-end : Playwright
 
 ```bash
-ng test
+npx playwright install
+npm run test:e2e
 ```
 
-## Running end-to-end tests
+Le comportement du serveur de test et les navigateurs ciblés sont définis dans `playwright.config.ts`. Un workflow dédié existe dans `.github/workflows/playwright.yml`.
 
-For end-to-end (e2e) testing, run:
+## Qualité du code
+
+- **ESLint + SonarJS** : analyse du code TypeScript et des fichiers pris en charge.
+- **Prettier + EditorConfig** : formatage cohérent.
+- **Stylelint** : vérification des styles CSS/SCSS/Sass ; convention BEM pour les classes personnalisées.
+- **Knip** : détection de fichiers, exports et dépendances inutilisés.
+- **SonarQube for IDE** : analyse locale facultative dans WebStorm ; ce n'est pas un Quality Gate serveur.
+- **Qodana** : un fichier `qodana.yaml` est présent ; son exécution n'est pas présumée dans la CI.
+
+Avant une Pull Request :
 
 ```bash
-ng e2e
+npm run format:check
+npm run lint
+npm run lint:styles
+npm run knip
+npm run typecheck
+npm run test:coverage
+npm run build:prod
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Hooks Git et contributions
 
-## Additional Resources
+Husky est installé via le script npm `prepare` :
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **pre-commit** : `lint-staged` applique ESLint/Prettier ou Stylelint/Prettier selon les fichiers indexés.
+- **commit-msg** : Commitlint valide le format Conventional Commits.
+- **pre-push** : build Angular de développement (`typecheck`) et tests unitaires (`test:ci`).
+
+Consulter [CONTRIBUTING.md](CONTRIBUTING.md) pour les conventions, la procédure de contribution et les exemples de commits.
+
+## GitHub Actions et sécurité
+
+| Workflow                               | Rôle                                                                          |
+| -------------------------------------- | ----------------------------------------------------------------------------- |
+| `.github/workflows/quality.yml`        | Formatage, lint, Knip, compilation, tests avec couverture, build et audit npm |
+| `.github/workflows/playwright.yml`     | Tests end-to-end Playwright                                                   |
+| `.github/workflows/security-audit.yml` | Contrôles de sécurité                                                         |
+| `.github/workflows/gitleaks.yml`       | Recherche de secrets exposés                                                  |
+| `.github/workflows/release.yml`        | Automatisation des releases                                                   |
+
+Les déclencheurs, permissions et conditions exacts sont définis dans les fichiers YAML correspondants.
+
+**Dependabot** (`.github/dependabot.yml`) vérifie les dépendances npm et GitHub Actions chaque lundi à 08:00 (Europe/Paris), avec des PR vers `develop`. Les mises à jour mineures/correctives npm sont regroupées ; les mises à jour majeures nécessitent une revue attentive.
+
+Les branches `main` et `develop` disposent de rulesets GitHub. Le passage vers `main` suit le processus de revue et de release du dépôt.
+
+## Gestion des versions
+
+Le dépôt contient `release.config.mjs` et les dépendances **semantic-release**. Se reporter au workflow `release.yml` et à cette configuration pour les conditions réelles de publication ; la présence de ces outils ne signifie pas qu'une publication a lieu à chaque merge.
+
+## Évolutions prévues
+
+La **dockerisation** (Dockerfile multi-stage, Nginx, configuration runtime, Docker Compose) et l'analyse d'images avec **Trivy** font l'objet d'un chantier ultérieur. Aucun Dockerfile n'est actuellement inclus dans ce socle.
+
+## Contribution
+
+Voir [CONTRIBUTING.md](CONTRIBUTING.md).
