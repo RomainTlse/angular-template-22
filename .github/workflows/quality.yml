@@ -42,11 +42,26 @@ jobs:
       - name: ESLint
         run: npm run lint
 
+      - name: Stylelint
+        run: npm run lint:styles
+
+      - name: Knip
+        run: npm run knip
+
       - name: TypeScript typecheck
         run: npm run typecheck
 
-      - name: Unit tests
-        run: npm run test:ci
+      - name: Unit tests with coverage
+        run: npm run test:coverage
+
+      - name: Upload Vitest coverage report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-coverage
+          path: coverage/angular-template-v22/
+          retention-days: 14
+          if-no-files-found: error
 
       - name: Production build
         run: npm run build:prod
