@@ -22,7 +22,13 @@ updates:
 
     # Bloquer les versions majeures incompatibles avec Node.js 24
     ignore:
+      # semantic-release 26 nécessite Node.js >= 26.13
       - dependency-name: semantic-release
+        update-types:
+          - version-update:semver-major
+
+      # Angular 22 nécessite TypeScript >=6.0 <6.1
+      - dependency-name: typescript
         update-types:
           - version-update:semver-major
 
