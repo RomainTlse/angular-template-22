@@ -62,7 +62,7 @@
     "@semantic-release/github": "^12.0.11",
     "@semantic-release/release-notes-generator": "^14.1.1",
     "@types/node": "^26.6.12",
-    "@vitest/coverage-v8": "4.1.12",
+    "@vitest/coverage-v8": "5.1.2",
     "angular-eslint": "22.8.0",
     "conventional-changelog-conventionalcommits": "^10.4.1",
     "czg": "^1.14.1",
@@ -81,6 +81,6 @@
     "stylelint-config-standard-scss": "^18.0.0",
     "typescript": "~6.0.2",
     "typescript-eslint": "8.72.2",
-    "vitest": "^4.0.8"
+    "vitest": "5.1.2"
   }
 }
