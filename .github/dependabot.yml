@@ -20,6 +20,12 @@ updates:
           - minor
           - patch
 
+    # Bloquer les versions majeures incompatibles avec Node.js 24
+    ignore:
+      - dependency-name: semantic-release
+        update-types:
+          - version-update:semver-major
+
   # GitHub Actions
   - package-ecosystem: github-actions
     directory: /
