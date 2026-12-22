@@ -72,6 +72,8 @@ Exemple de production :
 
 Les domaines `example.com` sont **des valeurs d'exemple**, à remplacer avant tout déploiement réel.
 
+Le champ public facultatif `nestApiBaseUrl` configure le backend NestJS distinct. Il doit être une URL HTTP(S) valide et respecte les mêmes restrictions de déploiement que `apiBaseUrl`. S'il est absent, les appels vers NestJS échouent explicitement ; `apiBaseUrl` reste l'URL par défaut du backend PHP. Voir [les conventions HTTP](http-api.md).
+
 | Clé           | Type   | Rôle                                 | Sensibilité |
 | ------------- | ------ | ------------------------------------ | ----------- |
 | `environment` | chaîne | Identifie `dev`, `preprod` ou `prod` | Publique    |

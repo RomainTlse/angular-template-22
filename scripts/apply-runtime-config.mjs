@@ -29,20 +29,25 @@ try {
     throw new Error(`Expected environment "${environment}", received "${String(config.environment)}"`);
   }
 
-  // Vérifier l'URL de l'API
-  if (typeof config.apiBaseUrl !== 'string' || !config.apiBaseUrl.trim()) {
-    throw new Error('apiBaseUrl must be a non-empty string');
-  }
+  // Vérifier les URL des API et empêcher les URL locales
+  for (const key of ['apiBaseUrl', 'nestApiBaseUrl']) {
+    if (key === 'nestApiBaseUrl' && !(key in config)) {
+      continue;
+    }
 
-  const apiUrl = new URL(config.apiBaseUrl);
+    if (typeof config[key] !== 'string' || !config[key].trim()) {
+      throw new Error(`${key} must be a non-empty string`);
+    }
 
-  if (apiUrl.protocol !== 'https:' && apiUrl.protocol !== 'http:') {
-    throw new Error('apiBaseUrl must use HTTP or HTTPS');
-  }
+    const apiUrl = new URL(config[key]);
 
-  // Empêcher les URL locales en préproduction et production
-  if (['localhost', '127.0.0.1', '::1'].includes(apiUrl.hostname)) {
-    throw new Error('Local API URLs are not allowed in preprod or prod');
+    if (apiUrl.protocol !== 'https:' && apiUrl.protocol !== 'http:') {
+      throw new Error(`${key} must use HTTP or HTTPS`);
+    }
+
+    if (['localhost', '127.0.0.1', '[::1]'].includes(apiUrl.hostname)) {
+      throw new Error('Local API URLs are not allowed in preprod or prod');
+    }
   }
 
   // Vérifier que le build Angular existe

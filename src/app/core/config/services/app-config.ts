@@ -43,12 +43,19 @@ export class AppConfig {
       return false;
     }
 
-    if (typeof config['apiBaseUrl'] !== 'string' || !config['apiBaseUrl'].trim()) {
+    return (
+      this.isHttpUrl(config['apiBaseUrl']) &&
+      (config['nestApiBaseUrl'] === undefined || this.isHttpUrl(config['nestApiBaseUrl']))
+    );
+  }
+
+  private isHttpUrl(value: unknown): boolean {
+    if (typeof value !== 'string' || !value.trim()) {
       return false;
     }
 
     try {
-      const url = new URL(config['apiBaseUrl']);
+      const url = new URL(value);
       return url.protocol === 'https:' || url.protocol === 'http:';
     } catch {
       return false;
