@@ -8,6 +8,9 @@ import eslintConfigPrettier from 'eslint-config-prettier';
 
 export default tseslint.config(
   {
+    ignores: ['coverage/**', 'dist/**', '.angular/**'],
+  },
+  {
     files: ['**/*.ts'],
 
     extends: [

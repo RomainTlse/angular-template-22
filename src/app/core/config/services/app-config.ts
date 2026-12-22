@@ -1,11 +1,9 @@
-import { Injectable } from '@angular/core';
-import type { AppConfig, AppEnvironment } from './app-config.model';
+import { Service } from '@angular/core';
+import type { AppConfig as AppConfigModel, AppEnvironment } from '../models/app-config';
 
-@Injectable({
-  providedIn: 'root',
-})
-export class AppConfigService {
-  private config: AppConfig | null = null;
+@Service()
+export class AppConfig {
+  private config: AppConfigModel | null = null;
 
   async load(): Promise<void> {
     const response = await fetch('/config/app-config.json', {
@@ -25,7 +23,7 @@ export class AppConfigService {
     this.config = data;
   }
 
-  get settings(): Readonly<AppConfig> {
+  get settings(): Readonly<AppConfigModel> {
     if (!this.config) {
       throw new Error('Application configuration has not been loaded');
     }
@@ -33,19 +31,15 @@ export class AppConfigService {
     return this.config;
   }
 
-  private isAppConfig(value: unknown): value is AppConfig {
+  private isAppConfig(value: unknown): value is AppConfigModel {
     if (typeof value !== 'object' || value === null) {
       return false;
     }
 
     const config = value as Record<string, unknown>;
-
     const environments: readonly AppEnvironment[] = ['dev', 'preprod', 'prod'];
 
-    if (
-      typeof config['environment'] !== 'string' ||
-      !environments.some((environment) => environment === config['environment'])
-    ) {
+    if (typeof config['environment'] !== 'string' || !environments.includes(config['environment'] as AppEnvironment)) {
       return false;
     }
 
@@ -55,7 +49,6 @@ export class AppConfigService {
 
     try {
       const url = new URL(config['apiBaseUrl']);
-
       return url.protocol === 'https:' || url.protocol === 'http:';
     } catch {
       return false;
