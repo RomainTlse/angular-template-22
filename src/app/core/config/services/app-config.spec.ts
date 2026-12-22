@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 
-import { AppConfigService } from './app-config.service';
+import { AppConfig } from './app-config';
 
 const validConfig = {
   environment: 'dev',
@@ -18,13 +18,13 @@ const mockFetch = (data: unknown): void => {
   );
 };
 
-const setupService = (): AppConfigService => {
+const setupService = (): AppConfig => {
   TestBed.configureTestingModule({});
-  return TestBed.inject(AppConfigService);
+  return TestBed.inject(AppConfig);
 };
 
-describe('AppConfigService - initialization', () => {
-  let service: AppConfigService;
+describe('AppConfig - initialization', () => {
+  let service: AppConfig;
 
   beforeEach(() => {
     service = setupService();
@@ -60,8 +60,8 @@ describe('AppConfigService - initialization', () => {
   });
 });
 
-describe('AppConfigService - validation', () => {
-  let service: AppConfigService;
+describe('AppConfig - validation', () => {
+  let service: AppConfig;
 
   beforeEach(() => {
     service = setupService();
@@ -117,8 +117,8 @@ describe('AppConfigService - validation', () => {
   });
 });
 
-describe('AppConfigService - environments', () => {
-  let service: AppConfigService;
+describe('AppConfig - environments', () => {
+  let service: AppConfig;
 
   beforeEach(() => {
     service = setupService();

@@ -26,15 +26,15 @@ Les environnements de démonstration temporaires ne sont **pas pris en charge** 
 public/config/app-config.json
 config/environments/preprod.json
 config/environments/prod.json
-src/app/core/config/app-config.model.ts
-src/app/core/config/app-config.service.ts
+src/app/core/config/app-config.ts
+src/app/core/config/app-config.ts
 src/app/app.config.ts
 scripts/apply-runtime-config.mjs
 knip.jsonc
 ```
 
-- `app-config.model.ts` : contrat TypeScript de la configuration.
-- `app-config.service.ts` : chargement et validation au démarrage de l'application.
+- `app-config.ts` : contrat TypeScript de la configuration.
+- `app-config.ts` : chargement et validation au démarrage de l'application.
 - `app.config.ts` : intégration du chargement dans l'initialisation Angular.
 - `public/config/app-config.json` : configuration distribuée pour le développement.
 - `config/environments/*.json` : sources utilisées pour préparer les builds de préproduction et de production.
