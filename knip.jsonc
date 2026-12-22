@@ -1,6 +1,10 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["scripts/apply-runtime-config.mjs"],
+  "entry": [
+    "scripts/apply-runtime-config.mjs",
+    // Contrats publics disponibles pour les futurs services métier.
+    "src/app/core/http/models/api-response.ts",
+  ],
   "ignoreDependencies": [
     "@angular/forms",
     "@semantic-release/commit-analyzer",
