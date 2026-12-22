@@ -104,6 +104,26 @@ describe('AppConfig - validation', () => {
     await expect(service.load()).rejects.toThrow('Invalid application configuration');
   });
 
+  it.each(['http://localhost:3001/api', 'https://nest.example.com/api'])(
+    'should accept Nest URL %s',
+    async (nestApiBaseUrl) => {
+      mockFetch({ ...validConfig, nestApiBaseUrl });
+
+      await service.load();
+
+      expect(service.settings.nestApiBaseUrl).toBe(nestApiBaseUrl);
+    },
+  );
+
+  it.each(['', '  ', 'invalid-url', '/api', 'ftp://example.com', null, 123])(
+    'should reject invalid Nest URL %s',
+    async (nestApiBaseUrl) => {
+      mockFetch({ ...validConfig, nestApiBaseUrl });
+
+      await expect(service.load()).rejects.toThrow('Invalid application configuration');
+    },
+  );
+
   it('should reject an HTTP error', async () => {
     vi.stubGlobal(
       'fetch',

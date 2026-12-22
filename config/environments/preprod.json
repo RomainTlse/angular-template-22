@@ -1,4 +1,5 @@
 {
   "environment": "preprod",
-  "apiBaseUrl": "https://api-preprod.example.com/api"
+  "apiBaseUrl": "https://api-preprod.example.com/api",
+  "nestApiBaseUrl": "https://nest-api-preprod.example.com/api"
 }
