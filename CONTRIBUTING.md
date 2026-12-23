@@ -1,6 +1,6 @@
 # Contribuer à Angular Template v22
 
-Ce guide définit les conventions de développement pour conserver un code Angular cohérent, testable et des Pull Requests faciles à relire.
+Ce guide définit les conventions de développement pour conserver un code Angular cohérent, testable et un historique Git linéaire, sans Pull Requests.
 
 ## Préparer l'environnement
 
@@ -46,26 +46,35 @@ npm run lint:styles
 
 ## Workflow Git
 
-1. Partir de `develop` à jour.
-2. Créer une branche dédiée à un changement cohérent.
-3. Réaliser des commits petits et explicites.
-4. Pousser la branche et ouvrir une PR vers `develop`.
-5. Attendre la revue et les contrôles obligatoires avant fusion.
-6. Les versions officielles passent ensuite de `develop` à `main`.
+1. Mettre `develop` à jour et créer une branche dédiée à un changement cohérent.
+2. Réaliser des commits petits et explicites.
+3. Avant l'intégration, rebaser la branche de travail sur le dernier `develop`.
+4. Lancer les vérifications locales, puis intégrer avec `--ff-only` et pousser directement sur `develop`.
+5. Les versions officielles sont promues de `develop` vers `main` par fast-forward.
 
 Exemple :
 
 ```bash
+git fetch origin
 git switch develop
-git pull origin develop
+git pull --ff-only origin develop
 git switch -c feat/example
 # Effectuer les modifications
 git add src/
 npm run commit
-git push -u origin feat/example
+git fetch origin
+git rebase origin/develop
+# En cas de conflit : résoudre, git add <fichier>, puis git rebase --continue
+# Lancer les vérifications locales (voir la section dédiée)
+git switch develop
+git pull --ff-only origin develop
+git merge --ff-only feat/example
+git push origin develop
 ```
 
-Préfixes habituels : `feat/`, `fix/`, `chore/`, `docs/`, `ci/`, `test/`. Les rulesets GitHub font autorité sur les règles de fusion. **Rebase and merge** est privilégié lorsque possible ; **Squash and merge** reste autorisé.
+Préfixes habituels : `feat/`, `fix/`, `chore/`, `docs/`, `ci/`, `test/`. Si `git merge --ff-only` échoue ou si le push est rejeté parce que `develop` a avancé, récupérer le dernier `develop`, rebaser la branche de travail à nouveau, relancer les vérifications et réessayer. Ne pas forcer le push sur une branche partagée.
+
+Les rulesets GitHub doivent autoriser les pushes directs des mainteneurs et ne pas exiger de Pull Request. Les contrôles CI s'exécutent après le push : ils signalent un problème mais ne peuvent pas empêcher l'intégration préalable du commit.
 
 ## Conventions de commit
 
@@ -136,7 +145,7 @@ Règles :
 
 Les corrections automatiques peuvent modifier les fichiers : relire le diff.
 
-## Vérifications avant une Pull Request
+## Vérifications avant l'intégration directe
 
 ```bash
 npm run format:check
@@ -161,24 +170,17 @@ Vitest 5.1.2 et `@vitest/coverage-v8` 5.1.2 sont utilisés ensemble. `angular.js
 
 Les tests métier (services, Guards, Interceptors, Signals, composants et parcours critiques) doivent être ajoutés au fur et à mesure des fonctionnalités.
 
-## Pull Requests
+## Contrôles CI et contributions
 
-Une PR doit :
+Les workflows qualité, Playwright et Gitleaks s'exécutent sur les pushes vers `develop` et `main`. Vérifier leur résultat après chaque push et corriger rapidement tout échec. Aucun contrôle ne s'exécute sur une Pull Request.
 
-- Cibler `develop` pour les développements courants.
-- Décrire le problème, la solution et les impacts éventuels.
-- Indiquer les vérifications réalisées.
-- Éviter de mélanger un correctif ciblé et une refactorisation générale.
-- Attendre les contrôles GitHub Actions et la revue prévus par les rulesets.
-
-Les workflows qualité, Playwright et Gitleaks contrôlent les contributions. Le workflow de release est manuel et réservé à `main`.
+Garder chaque branche de travail ciblée sur un changement cohérent et documenter les vérifications dans le commit ou le suivi associé. Le workflow de release est manuel et réservé à `main`.
 
 ## Mise à jour des dépendances
 
-Dependabot propose les mises à jour npm et GitHub Actions vers `develop`.
+Le fichier de configuration Dependabot a été retiré : les mises à jour planifiées npm et GitHub Actions ne sont plus proposées automatiquement. Les mises à jour de sécurité Dependabot peuvent toutefois dépendre d'un réglage distinct dans GitHub ; les désactiver dans les paramètres du dépôt si aucune PR automatique n'est souhaitée. Mettre à jour les dépendances manuellement, sur une branche de travail, puis suivre le workflow de rebase et d'intégration directe décrit plus haut.
 
 - Vérifier les contraintes de compatibilité avant une mise à jour majeure.
-- Ne pas fusionner une PR dont les contrôles échouent.
 - Mettre à jour ensemble les dépendances fortement couplées (ex. Vitest et Coverage V8).
 - Commiter `package-lock.json` avec les changements de dépendances.
 - Éviter `npm audit fix --force` sans analyse préalable des changements proposés.
@@ -199,7 +201,7 @@ Les migrations **TypeScript 7** et **Semantic Release 26** sont reportées en ra
 ## Sécurité
 
 - Ne jamais commiter de secrets, tokens, mots de passe ou clés privées.
-- Gitleaks analyse les contributions dans GitHub Actions.
+- Gitleaks analyse les pushes vers `develop` et `main` dans GitHub Actions.
 - `npm run audit` vérifie les dépendances de production et bloque sur les vulnérabilités élevées ou critiques.
 - `npm run audit:full` vérifie aussi les dépendances de développement ; un audit hebdomadaire produit un rapport JSON.
 - Les vulnérabilités transitives connues de la chaîne Semantic Release → npm restent sous surveillance. Elles ne sont pas corrigées par le simple fait que l'audit de production soit vert.
@@ -208,15 +210,23 @@ En cas de fuite d'un vrai secret : le révoquer ou le renouveler immédiatement,
 
 ## Publication des versions
 
-Les développements sont intégrés dans `develop` et les releases officielles partent de `main`.
+Les développements sont intégrés directement dans `develop` et les releases officielles partent de `main`. Promouvoir `develop` vers `main` par fast-forward uniquement :
 
-1. Ouvrir une PR `develop` vers `main`.
-2. Attendre les contrôles GitHub Actions et fusionner.
-3. Vérifier les workflows qualité et Playwright sur le dernier commit de `main`.
-4. Dans **GitHub Actions → Semantic Release**, lancer `workflow_dispatch` sur `main` avec `dry_run = true`.
-5. Examiner la version calculée et les release notes.
-6. Relancer manuellement avec `dry_run = false` pour publier.
-7. Vérifier le tag `vX.Y.Z` et la GitHub Release.
+```bash
+git fetch origin
+git switch develop
+git pull --ff-only origin develop
+git switch main
+git pull --ff-only origin main
+git merge --ff-only origin/develop
+git push origin main
+```
+
+1. Vérifier que les workflows qualité, Playwright et Gitleaks ont réussi sur le dernier commit de `develop`, puis ceux lancés sur le push vers `main`.
+2. Dans **GitHub Actions → Semantic Release**, lancer `workflow_dispatch` sur `main` avec `dry_run = true`.
+3. Examiner la version calculée et les release notes.
+4. Relancer manuellement avec `dry_run = false` pour publier.
+5. Vérifier le tag `vX.Y.Z` et la GitHub Release.
 
 Conventional Commits pilote SemVer : `fix` → PATCH, `feat` → MINOR, changement incompatible → MAJOR. Aucune publication npm ni aucun déploiement automatique ne sont configurés.
 
