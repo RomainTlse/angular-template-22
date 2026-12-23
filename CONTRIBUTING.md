@@ -131,11 +131,11 @@ Règles :
 
 ## Validation automatique locale
 
-| Hook         | Contrôle                                   |
-| ------------ | ------------------------------------------ |
-| `pre-commit` | `lint-staged` sur les fichiers indexés     |
-| `commit-msg` | Commitlint sur le message                  |
-| `pre-push`   | `npm run typecheck` puis `npm run test:ci` |
+| Hook         | Contrôle                                                                           |
+| ------------ | ---------------------------------------------------------------------------------- |
+| `pre-commit` | `npm run check:pre-commit` (`lint-staged`) et Gitleaks sur les changements indexés |
+| `commit-msg` | Commitlint sur le message                                                          |
+| `pre-push`   | `CI=true npm run check:pre-push` : qualité complète puis E2E                       |
 
 `lint-staged` applique :
 
@@ -143,26 +143,15 @@ Règles :
 - Stylelint `--fix` puis Prettier sur SCSS, CSS et Sass.
 - Prettier sur JSON, Markdown et YAML.
 
-Les corrections automatiques peuvent modifier les fichiers : relire le diff.
+Les corrections automatiques peuvent modifier les fichiers : relire le diff. Le pré-commit reste limité aux fichiers indexés et à Gitleaks, lancé dans l'image Docker officielle `ghcr.io/gitleaks/gitleaks:latest` ; il nécessite Docker accessible et peut télécharger l'image au premier lancement. Le pré-push exécute les contrôles complets de `quality.yml` via `npm run check:ci`, puis les E2E. Il peut prendre plusieurs minutes et nécessite Google Chrome localement ; la CI installe et teste séparément Chromium et Firefox.
 
 ## Vérifications avant l'intégration directe
 
 ```bash
-npm run format:check
-npm run lint
-npm run lint:styles
-npm run knip
-npm run typecheck
-npm run test:coverage
-npm run build:prod
+CI=true npm run check:pre-push
 ```
 
-Pour les changements touchant les parcours utilisateur :
-
-```bash
-npx playwright install
-npm run test:e2e
-```
+En local, installer Google Chrome puis lancer `CI=true npm run check:pre-push` ; Playwright réutilise le navigateur système et ne télécharge pas Chromium ou Firefox. La CI télécharge ses propres navigateurs Playwright.
 
 ### Couverture Vitest
 
@@ -172,7 +161,9 @@ Les tests métier (services, Guards, Interceptors, Signals, composants et parcou
 
 ## Contrôles CI et contributions
 
-Les workflows qualité, Playwright et Gitleaks s'exécutent sur les pushes vers `develop` et `main`. Vérifier leur résultat après chaque push et corriger rapidement tout échec. Aucun contrôle ne s'exécute sur une Pull Request.
+Les workflows qualité, Playwright et Gitleaks s'exécutent sur les pushes vers `develop` et `main`. Le pré-push lance localement les contrôles qualité et E2E avant l'envoi ; Gitleaks est vérifié au pré-commit et à nouveau par la CI après le push. Vérifier les résultats GitHub Actions après chaque push. Aucun contrôle ne s'exécute sur une Pull Request.
+
+Les audits complets hebdomadaires/manuels sont informatifs et la publication est manuelle ; ils ne sont pas lancés par les hooks.
 
 Garder chaque branche de travail ciblée sur un changement cohérent et documenter les vérifications dans le commit ou le suivi associé. Le workflow de release est manuel et réservé à `main`.
 

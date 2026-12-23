@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const isGitHubActions = process.env['GITHUB_ACTIONS'] === 'true';
+
 export default defineConfig({
   // Répertoire contenant les tests E2E
   testDir: './tests',
@@ -34,16 +36,27 @@ export default defineConfig({
   },
 
   // Navigateurs utilisés pour les tests E2E
-  projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
-  ],
+  projects: isGitHubActions
+    ? [
+        {
+          name: 'chromium',
+          use: { ...devices['Desktop Chrome'] },
+        },
+        {
+          name: 'firefox',
+          use: { ...devices['Desktop Firefox'] },
+        },
+      ]
+    : [
+        {
+          name: 'chromium',
+          use: {
+            ...devices['Desktop Chrome'],
+            // Utilise Google Chrome installé sur le système en local
+            channel: 'chrome',
+          },
+        },
+      ],
 
   // Démarrage automatique du serveur Angular
   webServer: {
