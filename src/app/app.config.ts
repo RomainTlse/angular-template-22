@@ -4,15 +4,18 @@ import {
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
-import { AppConfigService } from '@core/config/app-config.service';
+import { AppConfig } from '@core/config/services/app-config';
+import { apiInterceptor } from '@core/http/interceptors/api-interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideAppInitializer(() => inject(AppConfigService).load()),
+    provideHttpClient(withInterceptors([apiInterceptor])),
+    provideAppInitializer(() => inject(AppConfig).load()),
   ],
 };

@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 
-import { AppConfigService } from './app-config.service';
+import { AppConfig } from './app-config';
 
 const validConfig = {
   environment: 'dev',
@@ -18,13 +18,13 @@ const mockFetch = (data: unknown): void => {
   );
 };
 
-const setupService = (): AppConfigService => {
+const setupService = (): AppConfig => {
   TestBed.configureTestingModule({});
-  return TestBed.inject(AppConfigService);
+  return TestBed.inject(AppConfig);
 };
 
-describe('AppConfigService - initialization', () => {
-  let service: AppConfigService;
+describe('AppConfig - initialization', () => {
+  let service: AppConfig;
 
   beforeEach(() => {
     service = setupService();
@@ -60,8 +60,8 @@ describe('AppConfigService - initialization', () => {
   });
 });
 
-describe('AppConfigService - validation', () => {
-  let service: AppConfigService;
+describe('AppConfig - validation', () => {
+  let service: AppConfig;
 
   beforeEach(() => {
     service = setupService();
@@ -104,6 +104,26 @@ describe('AppConfigService - validation', () => {
     await expect(service.load()).rejects.toThrow('Invalid application configuration');
   });
 
+  it.each(['http://localhost:3001/api', 'https://nest.example.com/api'])(
+    'should accept Nest URL %s',
+    async (nestApiBaseUrl) => {
+      mockFetch({ ...validConfig, nestApiBaseUrl });
+
+      await service.load();
+
+      expect(service.settings.nestApiBaseUrl).toBe(nestApiBaseUrl);
+    },
+  );
+
+  it.each(['', '  ', 'invalid-url', '/api', 'ftp://example.com', null, 123])(
+    'should reject invalid Nest URL %s',
+    async (nestApiBaseUrl) => {
+      mockFetch({ ...validConfig, nestApiBaseUrl });
+
+      await expect(service.load()).rejects.toThrow('Invalid application configuration');
+    },
+  );
+
   it('should reject an HTTP error', async () => {
     vi.stubGlobal(
       'fetch',
@@ -117,8 +137,8 @@ describe('AppConfigService - validation', () => {
   });
 });
 
-describe('AppConfigService - environments', () => {
-  let service: AppConfigService;
+describe('AppConfig - environments', () => {
+  let service: AppConfig;
 
   beforeEach(() => {
     service = setupService();

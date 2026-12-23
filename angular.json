@@ -52,6 +52,18 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "mocks": {
+              "fileReplacements": [
+                {
+                  "replace": "src/mock-bootstrap.ts",
+                  "with": "src/mock-bootstrap.enabled.ts"
+                }
+              ],
+              "assets": [
+                { "glob": "**/*", "input": "public" },
+                { "glob": "mockServiceWorker.js", "input": "src/mocks" }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -64,6 +76,9 @@
             },
             "development": {
               "buildTarget": "angular-template-v22:build:development"
+            },
+            "mocks": {
+              "buildTarget": "angular-template-v22:build:development,mocks"
             }
           },
           "defaultConfiguration": "development"

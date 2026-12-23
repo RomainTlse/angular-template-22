@@ -26,15 +26,15 @@ Les environnements de démonstration temporaires ne sont **pas pris en charge** 
 public/config/app-config.json
 config/environments/preprod.json
 config/environments/prod.json
-src/app/core/config/app-config.model.ts
-src/app/core/config/app-config.service.ts
+src/app/core/config/app-config.ts
+src/app/core/config/app-config.ts
 src/app/app.config.ts
 scripts/apply-runtime-config.mjs
 knip.jsonc
 ```
 
-- `app-config.model.ts` : contrat TypeScript de la configuration.
-- `app-config.service.ts` : chargement et validation au démarrage de l'application.
+- `app-config.ts` : contrat TypeScript de la configuration.
+- `app-config.ts` : chargement et validation au démarrage de l'application.
 - `app.config.ts` : intégration du chargement dans l'initialisation Angular.
 - `public/config/app-config.json` : configuration distribuée pour le développement.
 - `config/environments/*.json` : sources utilisées pour préparer les builds de préproduction et de production.
@@ -71,6 +71,8 @@ Exemple de production :
 ```
 
 Les domaines `example.com` sont **des valeurs d'exemple**, à remplacer avant tout déploiement réel.
+
+Le champ public facultatif `nestApiBaseUrl` configure le backend NestJS distinct. Il doit être une URL HTTP(S) valide et respecte les mêmes restrictions de déploiement que `apiBaseUrl`. S'il est absent, les appels vers NestJS échouent explicitement ; `apiBaseUrl` reste l'URL par défaut du backend PHP. Voir [les conventions HTTP](http-api.md).
 
 | Clé           | Type   | Rôle                                 | Sensibilité |
 | ------------- | ------ | ------------------------------------ | ----------- |

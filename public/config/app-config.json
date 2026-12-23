@@ -1,4 +1,5 @@
 {
   "environment": "dev",
-  "apiBaseUrl": "http://localhost:3000/api"
+  "apiBaseUrl": "http://localhost:3000/api",
+  "nestApiBaseUrl": "http://localhost:3001/api"
 }
