@@ -5,6 +5,8 @@
     // Contrats publics disponibles pour les futurs services métier.
     "src/app/core/http/models/api-response.ts",
   ],
+  // Copié comme asset Angular uniquement pour la configuration mocks.
+  "ignore": ["src/mocks/mockServiceWorker.js"],
   "ignoreDependencies": [
     "@angular/forms",
     "@semantic-release/commit-analyzer",
