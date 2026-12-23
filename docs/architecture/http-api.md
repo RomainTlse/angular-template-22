@@ -33,9 +33,3 @@ Un `X-Correlation-ID` existant est conservé ; sinon un UUID est généré si `c
 ## Annulation et rafraîchissement
 
 Se désabonner annule la requête en cours et les reprises en attente. Dans les composants, utiliser `AsyncPipe` ou `takeUntilDestroyed` ; utiliser `switchMap` pour remplacer une recherche obsolète. Les mutations ne sont pas annulées comme garantie d'annulation côté serveur. Il n'y a pas de cache ni de rafraîchissement automatique : le service métier relance explicitement la lecture après une mutation réussie ou sur action utilisateur, et gère les conflits de concurrence selon le contrat backend.
-
-# Couche HTTP et mocks API
-
-- Mise en place d’une couche HTTP commune aux backends PHP et NestJS : configuration des URLs, gestion des erreurs, délais et reprises.
-- Intégration de Mock Service Worker pour simuler des réponses API en développement et en test, sans backend pour les routes de démonstration couvertes.
-- Ajout de tests et documentation des conventions et scénarios.
