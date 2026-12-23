@@ -22,7 +22,7 @@ jobs:
     name: Publish GitHub Release
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
 
     steps:
       - name: Checkout repository
@@ -52,19 +52,38 @@ jobs:
         run: |
           set -euo pipefail
 
+          deadline=$((SECONDS + 2100))
+
           for workflow in quality.yml playwright.yml; do
-            conclusion=$(
-              gh api \
-                "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$SHA&event=push&per_page=100" \
-                --jq '.workflow_runs[0].conclusion // ""'
-            )
+            while true; do
+              run_state=$(
+                gh api \
+                  "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$SHA&event=push&per_page=100" \
+                  --jq '.workflow_runs[0] | if . then [.status, (.conclusion // "")] | @tsv else "missing\t" end'
+              )
+              status=${run_state%%$'\t'*}
+              conclusion=${run_state#*$'\t'}
 
-            echo "$workflow: ${conclusion:-missing}"
+              if [ "$status" = "completed" ]; then
+                echo "$workflow: $conclusion"
 
-            if [ "$conclusion" != "success" ]; then
-              echo "::error::$workflow has not passed for commit $SHA"
-              exit 1
-            fi
+                if [ "$conclusion" != "success" ]; then
+                  echo "::error::$workflow failed for commit $SHA"
+                  exit 1
+                fi
+
+                break
+              fi
+
+              echo "$workflow: ${status:-missing}; waiting for completion"
+
+              if [ "$SECONDS" -ge "$deadline" ]; then
+                echo "::error::Timed out waiting for $workflow on commit $SHA"
+                exit 1
+              fi
+
+              sleep 20
+            done
           done
 
       - name: Setup Node.js
