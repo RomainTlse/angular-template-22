@@ -127,7 +127,7 @@ Chromium et Firefox sont exécutés dans la CI. La configuration du serveur de t
 - **SonarQube for IDE** : analyse locale dans WebStorm, sans Quality Gate serveur.
 - **Qodana** : `qodana.yaml` est présent ; aucune exécution CI n'est présumée.
 
-Avant une Pull Request :
+Avant l'intégration directe dans `develop` ou la promotion vers `main` :
 
 ```bash
 npm run format:check
@@ -161,20 +161,22 @@ Voir [CONTRIBUTING.md](CONTRIBUTING.md) pour le workflow Git et les conventions 
 
 Les conditions et permissions exactes sont définies dans les fichiers YAML.
 
+Les workflows qualité, Playwright et Gitleaks se déclenchent sur les pushes vers `develop` et `main`, pas sur les Pull Requests. La CI valide donc les changements après leur push direct.
+
 ### Audit des dépendances
 
 - `npm run audit` : dépendances de production, contrôle bloquant pour les vulnérabilités **high** et **critical**.
-- `npm run audit:full` : dépendances de production et de développement, suivi hebdomadaire sans blocage systématique des PR.
+- `npm run audit:full` : dépendances de production et de développement, suivi hebdomadaire sans blocage automatique des changements.
 
 Des vulnérabilités transitives de développement, principalement dans la chaîne Semantic Release → npm (`tar`, `glob`, `minimatch`), restent surveillées. Elles ne sont pas considérées comme corrigées et aucun `npm audit fix --force` n'est appliqué automatiquement.
 
 ### Dependabot
 
-`.github/dependabot.yml` surveille npm et GitHub Actions chaque lundi à 08:00 (Europe/Paris), avec des PR ciblant `develop`. Les mises à jour npm mineures et correctives sont regroupées. Les mises à jour majeures nécessitent une validation de compatibilité.
+Le fichier de configuration Dependabot a été retiré : les mises à jour planifiées npm et GitHub Actions ne sont plus proposées automatiquement. Les mises à jour de sécurité Dependabot peuvent toutefois dépendre d'un réglage distinct dans GitHub ; les désactiver dans les paramètres du dépôt si aucune PR automatique n'est souhaitée. Mettre à jour les dépendances manuellement en suivant le workflow de rebase décrit dans [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Les mises à jour majeures de **TypeScript** (Angular 22 requiert `>=6.0 <6.1`) et de **Semantic Release** (la version 26.0.2 requiert Node.js `>=26.13`) sont actuellement exclues.
 
-Les branches `main` et `develop` sont protégées par des rulesets GitHub.
+Les rulesets GitHub doivent autoriser les pushes directs des mainteneurs sur `develop` et `main`, sans exiger de Pull Request. La CI s'exécute après chaque push et ne bloque donc pas un changement avant son intégration.
 
 ## Gestion des versions
 
@@ -188,7 +190,7 @@ Le projet utilise **Semantic Release 25**, les Conventional Commits et le versio
 
 ### Publication manuelle
 
-1. Fusionner les modifications validées de `develop` vers `main`.
+1. Promouvoir `develop` vers `main` avec `git merge --ff-only origin/develop`, puis pousser `main` (`git push origin main`). La procédure complète est dans [CONTRIBUTING.md](CONTRIBUTING.md).
 2. Vérifier les workflows qualité et Playwright sur le dernier commit de `main`.
 3. Dans GitHub : **Actions → Semantic Release → Run workflow**.
 4. Sélectionner `main` et `dry_run = true` pour simuler.

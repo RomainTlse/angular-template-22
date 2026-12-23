@@ -145,7 +145,7 @@ Le script est déclaré dans `knip.jsonc` via :
 "entry": ["scripts/apply-runtime-config.mjs"]
 ```
 
-Les commandes de build, tests et lint du projet doivent également réussir avant fusion. Une PR validée ne remplace pas une vérification du déploiement réel.
+Les commandes de build, tests et lint du projet doivent également réussir avant intégration. Des contrôles CI réussis ne remplacent pas une vérification du déploiement réel.
 
 ## 8. Sécurité
 
