@@ -86,6 +86,7 @@ jobs:
         if: ${{ !inputs.dry_run }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          HUSKY: '0'
         run: |
           set -euo pipefail
 
