@@ -1,11 +1,5 @@
 #!/bin/sh
 
-set -e
+set -eu
 
-echo "🔍 Checking TypeScript..."
-npm run typecheck
-
-echo "🧪 Running unit tests..."
-npm run test:ci
-
-echo "✅ Pre-push checks passed!"
+CI=true npm run check:pre-push

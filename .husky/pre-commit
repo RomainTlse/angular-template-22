@@ -1,1 +1,12 @@
-npx lint-staged
+#!/bin/sh
+
+set -eu
+
+npm run check:pre-commit
+
+if ! command -v docker >/dev/null 2>&1; then
+  echo "Docker est requis pour Gitleaks au pre-commit. Vérifiez que Docker est installé et accessible." >&2
+  exit 1
+fi
+
+git diff --cached --no-ext-diff --unified=0 | docker run --rm -i ghcr.io/gitleaks/gitleaks:latest stdin

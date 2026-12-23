@@ -32,23 +32,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check formatting
-        run: npm run format:check
-
-      - name: ESLint
-        run: npm run lint
-
-      - name: Stylelint
-        run: npm run lint:styles
-
-      - name: Knip
-        run: npm run knip
-
-      - name: TypeScript typecheck
-        run: npm run typecheck
-
-      - name: Unit tests with coverage
-        run: npm run test:coverage
+      - name: Quality checks
+        run: npm run check:ci
 
       - name: Upload Vitest coverage report
         if: ${{ !cancelled() }}
@@ -58,9 +43,3 @@ jobs:
           path: coverage/angular-template-v22/
           retention-days: 14
           if-no-files-found: error
-
-      - name: Production build
-        run: npm run build:prod
-
-      - name: Security audit
-        run: npm audit --omit=dev --audit-level=high

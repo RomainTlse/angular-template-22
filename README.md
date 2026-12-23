@@ -9,6 +9,7 @@ Template de démarrage pour applications **Angular 22**, avec une architecture p
 - **Node.js 24** (version utilisée en CI)
 - **npm 11** (`packageManager: npm@11.13.0` dans `package.json`)
 - Git
+- **Docker**, accessible à l'utilisateur, pour lancer Gitleaks au pré-commit (l'image est téléchargée au premier lancement)
 
 ## Installation et démarrage
 
@@ -77,6 +78,7 @@ src/
 | `npm run lint`          | ESLint via Angular CLI                                                                |
 | `npm run lint:fix`      | Corrections ESLint automatiques                                                       |
 | `npm run lint:styles`   | Stylelint CSS, SCSS et Sass                                                           |
+| `npm run check:ci`      | Vérifications qualité exécutées par la CI                                             |
 | `npm run format`        | Formatage Prettier                                                                    |
 | `npm run format:check`  | Vérification Prettier                                                                 |
 | `npm run knip`          | Détection de fichiers, exports et dépendances inutilisés                              |
@@ -112,11 +114,10 @@ Un seuil non atteint fait échouer la commande de couverture et donc la CI. Ces 
 ### End-to-end : Playwright
 
 ```bash
-npx playwright install
 npm run test:e2e
 ```
 
-Chromium et Firefox sont exécutés dans la CI. La configuration du serveur de test, des traces et des captures est dans `playwright.config.ts`.
+En local, Playwright utilise Google Chrome installé sur le système (`channel: chrome`) ; aucune installation de navigateur Playwright n'est nécessaire. La CI installe et teste Chromium et Firefox séparément. La configuration du serveur de test, des traces et des captures est dans `playwright.config.ts`.
 
 ## Qualité du code
 
@@ -130,22 +131,18 @@ Chromium et Firefox sont exécutés dans la CI. La configuration du serveur de t
 Avant l'intégration directe dans `develop` ou la promotion vers `main` :
 
 ```bash
-npm run format:check
-npm run lint
-npm run lint:styles
-npm run knip
-npm run typecheck
-npm run test:coverage
-npm run build:prod
+CI=true npm run check:pre-push
 ```
 
 ## Hooks Git et contributions
 
-Husky est installé via le script npm `prepare` :
+Husky est installé via le script npm `prepare`. Les hooks ont des rôles distincts : `pre-commit` valide uniquement les fichiers indexés et recherche les secrets ; `pre-push` exécute une fois les contrôles qualité complets et les E2E, comme la CI. Google Chrome et Docker accessible doivent être installés ; Gitleaks s'exécute dans son image Docker officielle :
 
-- **pre-commit** : `lint-staged` applique ESLint/Prettier ou Stylelint/Prettier aux fichiers indexés.
+- **pre-commit** : `npm run check:pre-commit` (`lint-staged`) et Gitleaks sur les changements indexés.
 - **commit-msg** : Commitlint vérifie Conventional Commits.
-- **pre-push** : build Angular développement (`typecheck`) et tests unitaires (`test:ci`).
+- **pre-push** : `CI=true npm run check:pre-push` (qualité complète via `check:ci`, puis E2E).
+
+Le pré-commit applique les corrections automatiques de `lint-staged` avant de scanner le diff indexé avec `docker run`. Docker doit pouvoir joindre son daemon et télécharger `ghcr.io/gitleaks/gitleaks:latest` au premier lancement. Le pré-push peut prendre plusieurs minutes ; localement, les E2E utilisent Google Chrome système, tandis que la CI teste Chromium et Firefox. Les audits complets hebdomadaires/manuels et la publication manuelle ne sont pas lancés par ces hooks.
 
 Voir [CONTRIBUTING.md](CONTRIBUTING.md) pour le workflow Git et les conventions d'équipe.
 
