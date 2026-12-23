@@ -19,6 +19,8 @@ npm start
 
 Ouvrir <http://localhost:4200/>. `npm ci` utilise les versions verrouillées dans `package-lock.json`.
 
+Pour démarrer avec les API de démonstration simulées : `npm run start:mocks`. Voir les [scénarios MSW](docs/architecture/mocks.md).
+
 Pour générer un composant :
 
 ```bash
@@ -63,6 +65,7 @@ src/
 | Commande                | Fonction                                                                              |
 | ----------------------- | ------------------------------------------------------------------------------------- |
 | `npm start`             | Serveur Angular local                                                                 |
+| `npm run start:mocks`   | Serveur de développement avec les mocks MSW                                           |
 | `npm run build`         | Build Angular standard                                                                |
 | `npm run build:prod`    | Build de production                                                                   |
 | `npm run watch`         | Build développement en surveillance                                                   |
