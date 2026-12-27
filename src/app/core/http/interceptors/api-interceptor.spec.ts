@@ -3,31 +3,33 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 
 import { AppConfig } from '@core/config/services/app-config';
+import { ErrorHandlingService } from '@core/errors/services/error-handling';
 import { ApiError } from '@core/http/models/api-error';
 import { Api } from '@core/http/services/api';
 import { apiInterceptor } from './api-interceptor';
 
-describe('API HTTP integration', () => {
-  let api: Api;
-  let http: HttpTestingController;
+let api: Api;
+let http: HttpTestingController;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [
-        provideHttpClient(withInterceptors([apiInterceptor])),
-        provideHttpClientTesting(),
-        {
-          provide: AppConfig,
-          useValue: { settings: { apiBaseUrl: 'https://php.example/api', nestApiBaseUrl: 'https://nest.example/api' } },
-        },
-      ],
-    });
-    api = TestBed.inject(Api);
-    http = TestBed.inject(HttpTestingController);
+beforeEach(() => {
+  TestBed.configureTestingModule({
+    providers: [
+      provideHttpClient(withInterceptors([apiInterceptor])),
+      provideHttpClientTesting(),
+      {
+        provide: AppConfig,
+        useValue: { settings: { apiBaseUrl: 'https://php.example/api', nestApiBaseUrl: 'https://nest.example/api' } },
+      },
+      { provide: ErrorHandlingService, useValue: { handleApiError: vi.fn() } },
+    ],
   });
+  api = TestBed.inject(Api);
+  http = TestBed.inject(HttpTestingController);
+});
 
-  afterEach(() => http.verify());
+afterEach(() => http.verify());
 
+describe('API HTTP integration', () => {
   it('sélectionne NestJS et conserve un identifiant fourni', () => {
     api.get('users', { backend: 'nest', headers: { 'X-Correlation-ID': 'client-id' } }).subscribe();
     const request = http.expectOne('https://nest.example/api/users');
@@ -38,9 +40,11 @@ describe('API HTTP integration', () => {
 
   it.each([
     [400, 'bad-request'],
+    [409, 'conflict'],
     [401, 'unauthorized'],
     [403, 'forbidden'],
     [404, 'not-found'],
+    [422, 'validation'],
     [500, 'server'],
   ])('normalise HTTP %i sans exposer la réponse serveur', (status, kind) => {
     let received: ApiError | undefined;
@@ -96,7 +100,9 @@ describe('API HTTP integration', () => {
     request.error(new ProgressEvent('error'), { status: 200, statusText: 'OK' });
     expect(received?.kind).toBe('invalid-response');
   });
+});
 
+describe('API HTTP retry integration', () => {
   it('reprend un GET après une erreur 503 normalisée', async () => {
     vi.useFakeTimers();
     try {

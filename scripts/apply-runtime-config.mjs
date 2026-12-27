@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const environment = process.argv[2];
@@ -29,6 +29,10 @@ try {
     throw new Error(`Expected environment "${environment}", received "${String(config.environment)}"`);
   }
 
+  if (process.env['PRIMEUI_LICENSE'] !== undefined) {
+    config.primeUiLicense = process.env['PRIMEUI_LICENSE'];
+  }
+
   // Vérifier les URL des API et empêcher les URL locales
   for (const key of ['apiBaseUrl', 'nestApiBaseUrl']) {
     if (key === 'nestApiBaseUrl' && !(key in config)) {
@@ -50,12 +54,19 @@ try {
     }
   }
 
+  if (
+    'primeUiLicense' in config &&
+    (typeof config.primeUiLicense !== 'string' || !config.primeUiLicense.trim() || config.primeUiLicense.length > 4_096)
+  ) {
+    throw new Error('primeUiLicense must be a non-empty string of at most 4096 characters');
+  }
+
   // Vérifier que le build Angular existe
   await readFile(resolve('dist/angular-template-v22/browser/index.html'));
 
-  // Copier uniquement après validation
+  // Écrire uniquement après validation
   await mkdir(destinationDirectory, { recursive: true });
-  await copyFile(source, destination);
+  await writeFile(destination, `${JSON.stringify(config, null, 2)}\n`);
 
   console.log(`Runtime configuration applied: ${environment}`);
 } catch (error) {

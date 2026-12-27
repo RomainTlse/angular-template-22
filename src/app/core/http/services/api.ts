@@ -1,8 +1,9 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { map, type Observable } from 'rxjs';
+import { catchError, map, type Observable, throwError } from 'rxjs';
 
 import { AppConfig } from '@core/config/services/app-config';
+import { ErrorHandlingService } from '@core/errors/services/error-handling';
 import { retryGet } from '@core/http/utils/retry-get';
 import { type ApiRequestOptions } from '@core/http/models/api-request-options';
 import { ApiError } from '@core/http/models/api-error';
@@ -11,6 +12,7 @@ import { ApiError } from '@core/http/models/api-error';
 export class Api {
   private readonly http = inject(HttpClient);
   private readonly appConfig = inject(AppConfig);
+  private readonly errorHandling = inject(ErrorHandlingService);
 
   private readonly defaultTimeout = 30_000;
 
@@ -65,6 +67,18 @@ export class Api {
           throw new ApiError('invalid-response', null, 'La réponse du serveur est invalide.');
         }
         return value;
+      }),
+      catchError((error: unknown) => {
+        const apiError =
+          error instanceof ApiError
+            ? error
+            : new ApiError(
+                'unknown',
+                error instanceof HttpErrorResponse ? error.status : null,
+                'Une erreur inattendue est survenue.',
+              );
+        this.errorHandling.handleApiError(apiError);
+        return throwError(() => apiError);
       }),
     );
   }

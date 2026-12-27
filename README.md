@@ -20,6 +20,8 @@ npm start
 
 Ouvrir <http://localhost:4200/>. `npm ci` utilise les versions verrouillées dans `package-lock.json`.
 
+Pour activer la licence PrimeUI de développement sans l’ajouter aux fichiers suivis par Git, définir `PRIMEUI_LICENSE` avant `npm start` ou `npm run start:mocks`. Le script de démarrage crée une surcharge locale ignorée par Git et la retire à l’arrêt du serveur. La clé est transmise au navigateur, conformément au fonctionnement de PrimeNG.
+
 Pour démarrer avec les API de démonstration simulées : `npm run start:mocks`. Voir les [scénarios MSW](docs/architecture/mocks.md).
 
 Pour générer un composant :
@@ -118,6 +120,10 @@ npm run test:e2e
 ```
 
 En local, Playwright utilise Google Chrome installé sur le système (`channel: chrome`) ; aucune installation de navigateur Playwright n'est nécessaire. La CI installe et teste Chromium et Firefox séparément. La configuration du serveur de test, des traces et des captures est dans `playwright.config.ts`.
+
+## Erreurs et notifications
+
+La gestion centralisée présente des messages génériques pour les erreurs HTTP et inattendues, et utilise PrimeNG Toast pour les notifications. Aucune télémétrie distante (GlitchTip/Sentry) n'est intégrée ; les erreurs ne sont pas envoyées à un service externe. PrimeNG 22 requiert une clé PrimeUI valide dans `primeUiLicense` ; cette clé est envoyée au navigateur, mais ne doit pas être committée dans les fichiers de configuration. Consulte [l'architecture](docs/architecture/error-handling.md).
 
 ## Qualité du code
 

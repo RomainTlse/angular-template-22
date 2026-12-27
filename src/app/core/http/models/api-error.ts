@@ -1,5 +1,7 @@
 export type ApiErrorKind =
   | 'bad-request'
+  | 'validation'
+  | 'conflict'
   | 'unauthorized'
   | 'forbidden'
   | 'not-found'

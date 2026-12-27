@@ -5,16 +5,20 @@ import type { AppConfig as AppConfigModel, AppEnvironment } from '../models/app-
 export class AppConfig {
   private config: AppConfigModel | null = null;
 
-  async load(): Promise<void> {
-    const response = await fetch('/config/app-config.json', {
-      cache: 'no-store',
-    });
+  async load(initialConfig?: unknown): Promise<void> {
+    let data = initialConfig;
 
-    if (!response.ok) {
-      throw new Error(`Unable to load application configuration: HTTP ${response.status}`);
+    if (data === undefined) {
+      const response = await fetch('/config/app-config.json', {
+        cache: 'no-store',
+      });
+
+      if (!response.ok) {
+        throw new Error(`Unable to load application configuration: HTTP ${response.status}`);
+      }
+
+      data = await response.json();
     }
-
-    const data: unknown = await response.json();
 
     if (!this.isAppConfig(data)) {
       throw new Error('Invalid application configuration');
@@ -45,8 +49,13 @@ export class AppConfig {
 
     return (
       this.isHttpUrl(config['apiBaseUrl']) &&
-      (config['nestApiBaseUrl'] === undefined || this.isHttpUrl(config['nestApiBaseUrl']))
+      (config['nestApiBaseUrl'] === undefined || this.isHttpUrl(config['nestApiBaseUrl'])) &&
+      this.isPrimeUiLicense(config['primeUiLicense'])
     );
+  }
+
+  private isPrimeUiLicense(value: unknown): boolean {
+    return value === undefined || (typeof value === 'string' && value.trim().length > 0 && value.length <= 4_096);
   }
 
   private isHttpUrl(value: unknown): boolean {

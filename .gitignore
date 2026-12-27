@@ -2,6 +2,7 @@
 
 # Compiled output
 /dist
+/public/config/app-config.local.json
 /tmp
 /out-tsc
 /bazel-out

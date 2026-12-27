@@ -5,6 +5,7 @@ import { firstValueFrom } from 'rxjs';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import { AppConfig } from '../app/core/config/services/app-config';
+import { ErrorHandlingService } from '../app/core/errors/services/error-handling';
 import { apiInterceptor } from '../app/core/http/interceptors/api-interceptor';
 import { Api } from '../app/core/http/services/api';
 import { createDemoHandlers } from './handlers/demo-items';
@@ -23,6 +24,7 @@ describe('Api avec MSW', () => {
       providers: [
         provideHttpClient(withInterceptors([apiInterceptor])),
         { provide: AppConfig, useValue: { settings: { apiBaseUrl: php, nestApiBaseUrl: nest } } },
+        { provide: ErrorHandlingService, useValue: { handleApiError: () => undefined } },
       ],
     });
   });

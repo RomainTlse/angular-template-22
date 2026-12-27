@@ -58,6 +58,17 @@ describe('AppConfig - initialization', () => {
 
     expect(service.settings).toEqual(validConfig);
   });
+
+  it('should use the configuration prefetched before bootstrap', async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const config = { ...validConfig, primeUiLicense: 'license-key' };
+
+    await service.load(config);
+
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(service.settings).toEqual(config);
+  });
 });
 
 describe('AppConfig - validation', () => {
@@ -123,6 +134,36 @@ describe('AppConfig - validation', () => {
       await expect(service.load()).rejects.toThrow('Invalid application configuration');
     },
   );
+});
+
+describe('AppConfig - optional PrimeUI license setting', () => {
+  let service: AppConfig;
+
+  beforeEach(() => {
+    service = setupService();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('should reject an empty PrimeUI license value', async () => {
+    mockFetch({ ...validConfig, primeUiLicense: ' ' });
+
+    await expect(service.load()).rejects.toThrow('Invalid application configuration');
+  });
+});
+
+describe('AppConfig - HTTP errors', () => {
+  let service: AppConfig;
+
+  beforeEach(() => {
+    service = setupService();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
 
   it('should reject an HTTP error', async () => {
     vi.stubGlobal(

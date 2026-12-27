@@ -6,7 +6,7 @@ import { test } from 'node:test';
 
 const script = resolve('scripts/apply-runtime-config.mjs');
 
-test('validates optional Nest API URL before copying configuration', async () => {
+test('validates runtime configuration before copying it', async () => {
   const directory = await mkdtemp(resolve('scripts/runtime-config-test-'));
   try {
     await mkdir(resolve(directory, 'config/environments'), { recursive: true });
@@ -20,8 +20,20 @@ test('validates optional Nest API URL before copying configuration', async () =>
       const content = JSON.stringify({ ...config, nestApiBaseUrl });
       await writeFile(source, content);
       execFileSync(process.execPath, [script, 'preprod'], { cwd: directory });
-      assert.equal(await readFile(destination, 'utf8'), content);
+      assert.deepEqual(JSON.parse(await readFile(destination, 'utf8')), JSON.parse(content));
     }
+
+    const configWithLicense = JSON.stringify({ ...config, primeUiLicense: 'valid-license-key' });
+    await writeFile(source, configWithLicense);
+    execFileSync(process.execPath, [script, 'preprod'], { cwd: directory });
+    assert.deepEqual(JSON.parse(await readFile(destination, 'utf8')), JSON.parse(configWithLicense));
+
+    await writeFile(source, JSON.stringify(config));
+    execFileSync(process.execPath, [script, 'preprod'], {
+      cwd: directory,
+      env: { ...process.env, PRIMEUI_LICENSE: 'license-from-deployment-environment' },
+    });
+    assert.equal(JSON.parse(await readFile(destination, 'utf8')).primeUiLicense, 'license-from-deployment-environment');
 
     const lastValid = await readFile(destination, 'utf8');
     for (const invalidUrl of [
@@ -43,6 +55,11 @@ test('validates optional Nest API URL before copying configuration', async () =>
         assert.equal(await readFile(destination, 'utf8'), lastValid);
       }
     }
+
+    await writeFile(source, JSON.stringify({ ...config, primeUiLicense: ' ' }));
+    const invalidLicense = spawnSync(process.execPath, [script, 'preprod'], { cwd: directory, encoding: 'utf8' });
+    assert.notEqual(invalidLicense.status, 0, 'accepted an empty primeUiLicense');
+    assert.equal(await readFile(destination, 'utf8'), lastValid);
   } finally {
     await rm(directory, { recursive: true, force: true });
   }

@@ -74,12 +74,13 @@ Les domaines `example.com` sont **des valeurs d'exemple**, à remplacer avant to
 
 Le champ public facultatif `nestApiBaseUrl` configure le backend NestJS distinct. Il doit être une URL HTTP(S) valide et respecte les mêmes restrictions de déploiement que `apiBaseUrl`. S'il est absent, les appels vers NestJS échouent explicitement ; `apiBaseUrl` reste l'URL par défaut du backend PHP. Voir [les conventions HTTP](http-api.md).
 
-| Clé           | Type   | Rôle                                 | Sensibilité |
-| ------------- | ------ | ------------------------------------ | ----------- |
-| `environment` | chaîne | Identifie `dev`, `preprod` ou `prod` | Publique    |
-| `apiBaseUrl`  | chaîne | URL de base de l'API HTTP(S)         | Publique    |
+| Clé              | Type   | Rôle                                   | Sensibilité |
+| ---------------- | ------ | -------------------------------------- | ----------- |
+| `environment`    | chaîne | Identifie `dev`, `preprod` ou `prod`   | Publique    |
+| `apiBaseUrl`     | chaîne | URL de base de l'API HTTP(S)           | Publique    |
+| `primeUiLicense` | chaîne | Clé de licence PrimeUI pour PrimeNG 22 | Publique    |
 
-Les paramètres d'authentification publics, Sentry, feature flags et internationalisation ne font **pas partie du contrat actuel**. Ils seront ajoutés au modèle, à sa validation et à cette documentation uniquement lorsqu'ils seront nécessaires.
+PrimeNG 22 requiert une clé valide de Community License (si le projet respecte tous les critères) ou de licence commerciale. `primeUiLicense` est lu avant le démarrage Angular puis transmis à `providePrimeNG`. En local, `npm start` et `npm run start:mocks` acceptent `PRIMEUI_LICENSE` : le script crée `public/config/app-config.local.json`, ignoré par Git, puis le retire à l'arrêt du serveur. Pour un build de déploiement, le script de préparation accepte aussi `PRIMEUI_LICENSE` dans l'environnement pour surcharger le champ correspondant sans commiter la clé : `PRIMEUI_LICENSE="$PRIMEUI_LICENSE" node scripts/apply-runtime-config.mjs prod`. La valeur est livrée au navigateur et ne doit pas être traitée comme un secret. Sans clé valide, PrimeNG affiche un avertissement de licence.
 
 ## 5. Chargement au démarrage
 
@@ -149,7 +150,7 @@ Les commandes de build, tests et lint du projet doivent également réussir avan
 
 ## 8. Sécurité
 
-- **Tout ce qui est dans `app-config.json` est public** : le navigateur peut le télécharger. Ne jamais y placer mot de passe, clé privée, secret OAuth/OIDC, token d'accès durable ou DSN contenant un secret.
+- **Tout ce qui est dans `app-config.json` est public** : le navigateur peut le télécharger. Ne jamais y placer mot de passe, clé privée, secret OAuth/OIDC ou token d'accès durable. Aucune télémétrie d'erreurs n'est configurée ; l'application n'envoie pas les erreurs vers un service externe. La clé PrimeUI est transmise au client, comme requis par PrimeNG, et doit être fournie hors des fichiers suivis par Git.
 - Une URL d'API et un identifiant client OAuth public peuvent être exposés si leur usage est prévu ainsi ; les autorisations restent contrôlées côté serveur.
 - Le script accepte actuellement HTTP **et** HTTPS en préproduction et production. Une politique HTTPS obligatoire en production reste à décider et à implémenter.
 - La validation côté frontend améliore la robustesse mais ne remplace pas la validation des requêtes et des permissions côté backend.

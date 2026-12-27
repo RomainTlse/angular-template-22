@@ -4,4 +4,5 @@ export interface AppConfig {
   environment: AppEnvironment;
   apiBaseUrl: string;
   nestApiBaseUrl?: string;
+  primeUiLicense?: string;
 }
