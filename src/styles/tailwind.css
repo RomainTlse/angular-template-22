@@ -1,0 +1,96 @@
+/* PrimeNG se place entre la base et les utilitaires : les classes Tailwind restent prioritaires. */
+@layer theme, base, primeng, components, utilities;
+@import 'tailwindcss';
+@import './rm-tokens.css';
+@custom-variant dark (&:where(.app-dark, .app-dark *));
+
+@theme inline {
+  --color-rm-page: var(--rm-bg-page);
+  --color-rm-surface: var(--rm-bg-surface);
+  --color-rm-soft: var(--rm-bg-surface-soft);
+  --color-rm-hover: var(--rm-bg-surface-hover);
+  --color-rm-sidebar: var(--rm-bg-sidebar);
+  --color-rm-ink: var(--rm-text-primary);
+  --color-rm-secondary: var(--rm-text-secondary);
+  --color-rm-muted: var(--rm-text-muted);
+  --color-rm-brand: var(--rm-accent-brand);
+  --color-rm-accent: var(--rm-accent-primary);
+  --color-rm-accent-hover: var(--rm-accent-primary-hover);
+  --color-rm-on-accent: var(--rm-text-on-accent);
+  --color-rm-poudre: var(--rm-accent-secondary);
+  --color-rm-ardoise: var(--rm-neutral-slate);
+  --color-rm-border: var(--rm-border-subtle);
+  --color-rm-border-strong: var(--rm-border-strong);
+  --color-rm-border-control: var(--rm-border-control);
+  --color-rm-success: var(--rm-state-success);
+  --color-rm-success-bg: var(--rm-state-success-bg);
+  --color-rm-warning: var(--rm-state-warning);
+  --color-rm-warning-bg: var(--rm-state-warning-bg);
+  --color-rm-danger: var(--rm-state-danger);
+  --color-rm-danger-bg: var(--rm-state-danger-bg);
+  --color-rm-info: var(--rm-state-info);
+  --color-rm-info-bg: var(--rm-state-info-bg);
+  --font-heading: var(--rm-font-heading);
+  --font-sans: var(--rm-font-body);
+  --font-mono: var(--rm-font-mono);
+  --radius-rm-xs: var(--rm-radius-xs);
+  --radius-rm-sm: var(--rm-radius-sm);
+  --radius-rm-md: var(--rm-radius-md);
+  --radius-rm-card: var(--rm-radius-lg);
+  --radius-rm-xl: var(--rm-radius-xl);
+  --radius-rm-pill: var(--rm-radius-pill);
+  --shadow-rm-xs: var(--rm-shadow-xs);
+  --shadow-rm-sm: var(--rm-shadow-sm);
+  --shadow-rm-md: var(--rm-shadow-md);
+  --shadow-rm-lg: var(--rm-shadow-lg);
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 820px;
+  --breakpoint-lg: 1080px;
+  --breakpoint-xl: 1280px;
+}
+
+@layer base {
+  html {
+    font-family: var(--rm-font-body);
+    line-height: var(--rm-leading-normal);
+    color: var(--rm-text-primary);
+    background-color: var(--rm-bg-page);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--rm-font-heading);
+    font-weight: 700;
+    line-height: var(--rm-leading-tight);
+  }
+
+  h1 {
+    font-size: var(--rm-text-3xl);
+  }
+
+  h2 {
+    font-size: var(--rm-text-2xl);
+  }
+
+  h3 {
+    font-size: var(--rm-text-xl);
+  }
+
+  a {
+    color: var(--rm-accent-primary);
+    text-decoration: underline;
+  }
+
+  a:hover {
+    color: var(--rm-accent-primary-hover);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--rm-border-focus);
+    outline-offset: 2px;
+  }
+}

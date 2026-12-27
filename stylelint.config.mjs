@@ -15,6 +15,9 @@ export default {
     // Autoriser les fichiers de styles vides
     'no-empty-source': null,
 
+    // Directives propres à Tailwind CSS 4.
+    'scss/at-rule-no-unknown': [true, { ignoreAtRules: ['theme', 'custom-variant'] }],
+
     'selector-class-pattern': [
       '^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:__[a-z][a-z0-9]*(?:-[a-z0-9]+)*)?(?:--[a-z][a-z0-9]*(?:-[a-z0-9]+)*)?$',
       {

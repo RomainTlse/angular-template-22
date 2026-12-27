@@ -1,6 +1,5 @@
 import { isDevMode } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import Aura from '@primeuix/themes/aura';
 import { providePrimeNG } from 'primeng/config';
 
 import { appConfig } from './app/app.config';
@@ -8,6 +7,7 @@ import { App } from './app/app';
 import { RUNTIME_APP_CONFIG } from '@core/config/tokens/runtime-app-config';
 import { mergeLocalPrimeUiLicense } from '@core/config/utils/merge-local-primeui-license';
 import { logApplicationError } from '@core/errors/utils/log-application-error';
+import { RmPreset } from '@core/theme/rm-preset';
 import { startMocks } from './mock-bootstrap';
 
 const loadRuntimeConfig = async (): Promise<unknown> => {
@@ -52,7 +52,13 @@ const bootstrap = async (): Promise<void> => {
     providers: [
       ...appConfig.providers,
       providePrimeNG({
-        theme: { preset: Aura },
+        theme: {
+          preset: RmPreset,
+          options: {
+            darkModeSelector: '.app-dark',
+            cssLayer: { name: 'primeng', order: 'theme, base, primeng, components, utilities' },
+          },
+        },
         license: primeUiLicense,
       }),
       { provide: RUNTIME_APP_CONFIG, useValue: runtimeConfig },

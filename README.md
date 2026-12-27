@@ -127,6 +127,8 @@ Les pages sont chargées à la demande, les titres sont centralisés et les adre
 
 ## Erreurs et notifications
 
+Les couleurs, polices et thèmes PrimeNG et Tailwind proviennent des mêmes tokens. Voir le [design system `rm-`](docs/architecture/design-system.md).
+
 La gestion centralisée présente des messages génériques pour les erreurs HTTP et inattendues, et utilise PrimeNG Toast pour les notifications. Aucune télémétrie distante (GlitchTip/Sentry) n'est intégrée ; les erreurs ne sont pas envoyées à un service externe. PrimeNG 22 requiert une clé PrimeUI valide dans `primeUiLicense` ; cette clé est envoyée au navigateur, mais ne doit pas être committée dans les fichiers de configuration. Consulte [l'architecture](docs/architecture/error-handling.md).
 
 ## Qualité du code

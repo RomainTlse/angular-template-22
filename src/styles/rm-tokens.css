@@ -1,0 +1,216 @@
+/* ==========================================================================
+   DESIGN TOKENS — ROMAIN MONTAUT DESIGN SYSTEM (rm-)
+   Source unique de vérité (Tailwind 4 + PrimeNG 22).
+   Les contrastes WCAG AA sont vérifiés par scripts/design-tokens.test.mjs.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* -------------------- 1. PALETTE PRIMITIVE (Seules valeurs brutes) -------------------- */
+  --rm-primitive-ardoise-950: #1b2023;
+  --rm-primitive-ardoise-900: #22282c;
+  --rm-primitive-ardoise-850: #262d31;
+  --rm-primitive-ardoise-800: #2f383d;
+  --rm-primitive-ardoise-700: #343d42;
+  --rm-primitive-ardoise-600: #465259;
+  --rm-primitive-ardoise-550: #566268;
+  --rm-primitive-ardoise-500: #647178;
+  --rm-primitive-ardoise-400: #808d94;
+  --rm-primitive-ardoise-300: #a5b1b8;
+  --rm-primitive-ardoise-200: #cbd3d7;
+  --rm-primitive-ardoise-100: #e4e9ec;
+  --rm-primitive-ardoise-50: #f3f6f7;
+  --rm-primitive-rose-900: #593a41;
+  --rm-primitive-rose-800: #754e56;
+  --rm-primitive-rose-700: #8e636c;
+  --rm-primitive-rose-600: #a3717b;
+  --rm-primitive-rose-500: #b5838d;
+  --rm-primitive-rose-400: #c6939d;
+  --rm-primitive-rose-300: #d6a5a8;
+  --rm-primitive-rose-200: #e6c3c5;
+  --rm-primitive-rose-100: #f3e1e2;
+  --rm-primitive-rose-50: #faf2f2;
+  --rm-primitive-lin-0: #fff;
+  --rm-primitive-lin-50: #faf8f6;
+  --rm-primitive-lin-100: #f4efea;
+  --rm-primitive-lin-200: #e6ddd5;
+  --rm-primitive-lin-300: #d5c8bc;
+
+  /* États sémantiques primitifs */
+  --rm-primitive-success-700: #3b654f;
+  --rm-primitive-success-500: #5f9178;
+  --rm-primitive-success-300: #8cc0a6;
+  --rm-primitive-success-100: #e7f2ec;
+  --rm-primitive-warning-700: #7d5620;
+  --rm-primitive-warning-500: #c49352;
+  --rm-primitive-warning-300: #d8aa6c;
+  --rm-primitive-warning-100: #f9f0e3;
+  --rm-primitive-danger-700: #9a3846;
+  --rm-primitive-danger-500: #c25e6c;
+  --rm-primitive-danger-300: #ee9aa5;
+  --rm-primitive-danger-100: #f9e8ea;
+  --rm-primitive-info-700: #3f5f73;
+  --rm-primitive-info-500: #7291a3;
+  --rm-primitive-info-300: #8eb0c2;
+  --rm-primitive-info-100: #e9f0f4;
+
+  /* -------------------- 2. TOKENS SÉMANTIQUES (MODE CLAIR) -------------------- */
+  --rm-bg-page: var(--rm-primitive-lin-50);
+  --rm-bg-surface: var(--rm-primitive-lin-0);
+  --rm-bg-surface-soft: var(--rm-primitive-lin-200);
+  --rm-bg-surface-hover: var(--rm-primitive-lin-100);
+  --rm-bg-sidebar: var(--rm-primitive-lin-0);
+  --rm-bg-topbar: color-mix(in srgb, var(--rm-bg-page) 90%, transparent);
+  --rm-text-primary: var(--rm-primitive-ardoise-800);
+  --rm-text-secondary: var(--rm-primitive-ardoise-600);
+  --rm-text-muted: var(--rm-primitive-ardoise-550);
+  --rm-text-on-accent: var(--rm-primitive-lin-0);
+  --rm-accent-brand: var(--rm-primitive-rose-500);
+  --rm-accent-primary: var(--rm-primitive-rose-700);
+  --rm-accent-primary-hover: var(--rm-primitive-rose-800);
+  --rm-accent-secondary: var(--rm-primitive-rose-300);
+  --rm-neutral-slate: var(--rm-primitive-ardoise-400);
+  --rm-border-subtle: var(--rm-primitive-lin-200);
+  --rm-border-strong: var(--rm-primitive-ardoise-200);
+  --rm-border-control: var(--rm-primitive-ardoise-400);
+  --rm-border-control-hover: var(--rm-primitive-ardoise-500);
+  --rm-border-focus: var(--rm-accent-primary);
+  --rm-highlight-bg: var(--rm-primitive-rose-100);
+  --rm-highlight-text: var(--rm-primitive-rose-800);
+
+  /* États sémantiques dérivés dynamiquement */
+  --rm-state-success: var(--rm-primitive-success-700);
+  --rm-state-success-bg: var(--rm-primitive-success-100);
+  --rm-state-warning: var(--rm-primitive-warning-700);
+  --rm-state-warning-bg: var(--rm-primitive-warning-100);
+  --rm-state-danger: var(--rm-primitive-danger-700);
+  --rm-state-danger-bg: var(--rm-primitive-danger-100);
+  --rm-state-info: var(--rm-primitive-info-700);
+  --rm-state-info-bg: var(--rm-primitive-info-100);
+  --rm-state-disabled-bg: var(--rm-primitive-ardoise-100);
+  --rm-state-disabled-text: var(--rm-primitive-ardoise-400);
+  --rm-state-disabled-border: var(--rm-primitive-ardoise-200);
+  --rm-focus-ring: 0 0 0 3px color-mix(in srgb, var(--rm-accent-primary) 24%, transparent);
+  --rm-invalid-ring: 0 0 0 3px color-mix(in srgb, var(--rm-state-danger) 22%, transparent);
+
+  /* Dégradés calculés depuis les primitives */
+  --rm-gradient-hero-card: linear-gradient(
+    135deg,
+    var(--rm-primitive-rose-600) 0%,
+    var(--rm-primitive-rose-500) 55%,
+    var(--rm-primitive-rose-400) 100%
+  );
+  --rm-gradient-photo: linear-gradient(
+    125deg,
+    var(--rm-primitive-lin-200) 0%,
+    var(--rm-primitive-rose-300) 55%,
+    var(--rm-primitive-rose-500) 100%
+  );
+
+  /* -------------------- 3. TYPOGRAPHIE -------------------- */
+  --rm-font-heading: 'Quicksand Variable', system-ui, -apple-system, sans-serif;
+  --rm-font-body: 'Nunito Variable', system-ui, -apple-system, sans-serif;
+  --rm-font-mono: ui-monospace, sfmono-regular, menlo, monaco, consolas, monospace;
+  --rm-text-xs: 0.75rem;
+  --rm-text-sm: 0.875rem;
+  --rm-text-base: 1rem;
+  --rm-text-lg: 1.125rem;
+  --rm-text-xl: 1.25rem;
+  --rm-text-2xl: 1.5rem;
+  --rm-text-3xl: 2rem;
+  --rm-text-4xl: 2.75rem;
+  --rm-leading-tight: 1.15;
+  --rm-leading-normal: 1.6;
+
+  /* -------------------- 4. ESPACEMENTS & LAYOUT -------------------- */
+  --rm-space-1: 0.25rem;
+  --rm-space-2: 0.5rem;
+  --rm-space-3: 0.75rem;
+  --rm-space-4: 1rem;
+  --rm-space-5: 1.25rem;
+  --rm-space-6: 1.5rem;
+  --rm-space-8: 2rem;
+  --rm-space-10: 2.5rem;
+  --rm-space-12: 3rem;
+  --rm-sidebar-width: 260px;
+  --rm-sidebar-collapsed-width: 78px;
+  --rm-header-height: 68px;
+  --rm-container-max: 1280px;
+
+  /* -------------------- 5. BORDURES & ARRONDIS -------------------- */
+  --rm-radius-xs: 6px;
+  --rm-radius-sm: 10px;
+  --rm-radius-md: 14px;
+  --rm-radius-lg: 20px;
+  --rm-radius-xl: 26px;
+  --rm-radius-pill: 9999px;
+
+  /* -------------------- 6. ÉLÉVATION & OMBRES -------------------- */
+  --rm-shadow-color: var(--rm-primitive-ardoise-800);
+  --rm-shadow-xs: 0 2px 8px color-mix(in srgb, var(--rm-shadow-color) 4%, transparent);
+  --rm-shadow-sm: 0 6px 18px color-mix(in srgb, var(--rm-shadow-color) 5%, transparent);
+  --rm-shadow-md: 0 12px 30px color-mix(in srgb, var(--rm-shadow-color) 7%, transparent);
+  --rm-shadow-lg: 0 20px 44px color-mix(in srgb, var(--rm-shadow-color) 11%, transparent);
+
+  /* -------------------- 7. TRANSITIONS -------------------- */
+  --rm-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --rm-duration-fast: 180ms;
+  --rm-duration-base: 280ms;
+}
+
+/* ==========================================================================
+   MODE SOMBRE — « ARDOISE NOCTURNE » (.app-dark)
+   Réaffectation pure des variables sémantiques (zéro code HEX répété)
+   ========================================================================== */
+:root.app-dark {
+  color-scheme: dark;
+
+  --rm-bg-page: var(--rm-primitive-ardoise-950);
+  --rm-bg-surface: var(--rm-primitive-ardoise-850);
+  --rm-bg-surface-soft: var(--rm-primitive-ardoise-700);
+  --rm-bg-surface-hover: var(--rm-primitive-ardoise-800);
+  --rm-bg-sidebar: var(--rm-primitive-ardoise-900);
+  --rm-text-primary: var(--rm-primitive-lin-200);
+  --rm-text-secondary: var(--rm-primitive-ardoise-200);
+  --rm-text-muted: var(--rm-primitive-ardoise-300);
+  --rm-text-on-accent: var(--rm-primitive-ardoise-950);
+  --rm-accent-primary: var(--rm-primitive-rose-300);
+  --rm-accent-primary-hover: var(--rm-primitive-rose-200);
+  --rm-accent-secondary: var(--rm-primitive-rose-500);
+  --rm-neutral-slate: var(--rm-primitive-ardoise-300);
+  --rm-border-subtle: var(--rm-primitive-ardoise-600);
+  --rm-border-strong: var(--rm-primitive-ardoise-500);
+  --rm-border-control: var(--rm-primitive-ardoise-400);
+  --rm-border-control-hover: var(--rm-primitive-ardoise-300);
+  --rm-highlight-bg: var(--rm-primitive-ardoise-700);
+  --rm-highlight-text: var(--rm-primitive-rose-200);
+  --rm-state-success: var(--rm-primitive-success-300);
+  --rm-state-success-bg: color-mix(in srgb, var(--rm-primitive-success-500) 18%, var(--rm-primitive-ardoise-850));
+  --rm-state-warning: var(--rm-primitive-warning-300);
+  --rm-state-warning-bg: color-mix(in srgb, var(--rm-primitive-warning-500) 18%, var(--rm-primitive-ardoise-850));
+  --rm-state-danger: var(--rm-primitive-danger-300);
+  --rm-state-danger-bg: color-mix(in srgb, var(--rm-primitive-danger-500) 20%, var(--rm-primitive-ardoise-850));
+  --rm-state-info: var(--rm-primitive-info-300);
+  --rm-state-info-bg: color-mix(in srgb, var(--rm-primitive-info-500) 18%, var(--rm-primitive-ardoise-850));
+  --rm-state-disabled-bg: var(--rm-primitive-ardoise-900);
+  --rm-state-disabled-text: var(--rm-primitive-ardoise-500);
+  --rm-state-disabled-border: var(--rm-primitive-ardoise-700);
+  --rm-gradient-hero-card: linear-gradient(
+    135deg,
+    var(--rm-primitive-rose-700) 0%,
+    var(--rm-primitive-rose-500) 55%,
+    var(--rm-primitive-rose-400) 100%
+  );
+  --rm-gradient-photo: linear-gradient(
+    125deg,
+    var(--rm-primitive-ardoise-850) 0%,
+    var(--rm-primitive-rose-700) 55%,
+    var(--rm-primitive-rose-500) 100%
+  );
+  --rm-shadow-color: #000;
+  --rm-shadow-xs: 0 2px 8px color-mix(in srgb, var(--rm-shadow-color) 22%, transparent);
+  --rm-shadow-sm: 0 8px 20px color-mix(in srgb, var(--rm-shadow-color) 26%, transparent);
+  --rm-shadow-md: 0 14px 34px color-mix(in srgb, var(--rm-shadow-color) 32%, transparent);
+  --rm-shadow-lg: 0 22px 48px color-mix(in srgb, var(--rm-shadow-color) 40%, transparent);
+}

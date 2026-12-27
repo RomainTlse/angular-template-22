@@ -54,7 +54,7 @@ export default tseslint.config(
         'error',
         {
           type: 'element',
-          prefix: ['app', 'scle'],
+          prefix: ['app', 'rm'],
           style: 'kebab-case',
         },
       ],

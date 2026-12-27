@@ -34,7 +34,12 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.sass"]
+            "styles": [
+              "node_modules/@fontsource-variable/nunito/index.css",
+              "node_modules/@fontsource-variable/quicksand/index.css",
+              "src/styles/tailwind.css",
+              "src/styles.sass"
+            ]
           },
           "configurations": {
             "production": {
