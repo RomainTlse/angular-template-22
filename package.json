@@ -34,9 +34,12 @@
       "eslint --fix",
       "prettier --write"
     ],
-    "*.{scss,css,sass}": [
+    "*.{scss,css}": [
       "stylelint --fix",
       "prettier --write"
+    ],
+    "*.sass": [
+      "stylelint --fix"
     ],
     "*.{json,md,yml,yaml}": [
       "prettier --write"
