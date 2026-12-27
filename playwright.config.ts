@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const isGitHubActions = process.env['GITHUB_ACTIONS'] === 'true';
+// Port réservé aux tests : le serveur de développement (4200) peut rester ouvert
+const baseURL = 'http://localhost:4300';
 
 export default defineConfig({
   // Répertoire contenant les tests E2E
@@ -26,7 +28,7 @@ export default defineConfig({
 
   // Configuration commune aux navigateurs
   use: {
-    baseURL: 'http://localhost:4200',
+    baseURL,
 
     // Trace lors de la première nouvelle tentative
     trace: 'on-first-retry',
@@ -60,8 +62,9 @@ export default defineConfig({
 
   // Démarrage automatique du serveur Angular
   webServer: {
-    command: 'npm run start',
-    url: 'http://localhost:4200',
+    // Sans `npm start`, qui échouerait si un autre serveur a déjà créé la configuration locale PrimeUI
+    command: 'npx ng serve --port 4300',
+    url: baseURL,
     reuseExistingServer: !process.env['CI'],
     timeout: 120_000,
   },

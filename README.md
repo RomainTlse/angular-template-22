@@ -121,6 +121,8 @@ npm run test:e2e
 
 En local, Playwright utilise Google Chrome installé sur le système (`channel: chrome`) ; aucune installation de navigateur Playwright n'est nécessaire. La CI installe et teste Chromium et Firefox séparément. La configuration du serveur de test, des traces et des captures est dans `playwright.config.ts`.
 
+Les tests démarrent leur propre serveur sur le port `4300` : le serveur de développement peut rester ouvert sur `4200`.
+
 ## Routing et navigation
 
 Les pages sont chargées à la demande, les titres sont centralisés et les adresses inconnues affichent une page 404. Voir les [conventions de routing](docs/architecture/routing.md), dont la configuration serveur nécessaire au rechargement d'une route.
