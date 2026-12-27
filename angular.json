@@ -28,6 +28,10 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": ".htaccess",
+                "input": "public"
               }
             ],
             "styles": ["src/styles.sass"]
@@ -62,6 +66,7 @@
               ],
               "assets": [
                 { "glob": "**/*", "input": "public" },
+                { "glob": ".htaccess", "input": "public" },
                 { "glob": "mockServiceWorker.js", "input": "src/mocks" }
               ]
             }

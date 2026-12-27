@@ -1,3 +1,23 @@
-<main>
+<a class="layout__skip-link" href="#main-content" (click)="skipToContent($event)">Aller au contenu</a>
+<header>
+  <nav aria-label="Navigation principale">
+    <ul class="layout__menu">
+      <li>
+        <a
+          routerLink="/"
+          routerLinkActive="layout__link--active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          Accueil
+        </a>
+      </li>
+      <li>
+        <a routerLink="/a-propos" routerLinkActive="layout__link--active" ariaCurrentWhenActive="page">À propos</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+<main #content id="main-content" tabindex="-1">
   <router-outlet />
 </main>

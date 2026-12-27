@@ -121,6 +121,10 @@ npm run test:e2e
 
 En local, Playwright utilise Google Chrome installé sur le système (`channel: chrome`) ; aucune installation de navigateur Playwright n'est nécessaire. La CI installe et teste Chromium et Firefox séparément. La configuration du serveur de test, des traces et des captures est dans `playwright.config.ts`.
 
+## Routing et navigation
+
+Les pages sont chargées à la demande, les titres sont centralisés et les adresses inconnues affichent une page 404. Voir les [conventions de routing](docs/architecture/routing.md), dont la configuration serveur nécessaire au rechargement d'une route.
+
 ## Erreurs et notifications
 
 La gestion centralisée présente des messages génériques pour les erreurs HTTP et inattendues, et utilise PrimeNG Toast pour les notifications. Aucune télémétrie distante (GlitchTip/Sentry) n'est intégrée ; les erreurs ne sont pas envoyées à un service externe. PrimeNG 22 requiert une clé PrimeUI valide dans `primeUiLicense` ; cette clé est envoyée au navigateur, mais ne doit pas être committée dans les fichiers de configuration. Consulte [l'architecture](docs/architecture/error-handling.md).

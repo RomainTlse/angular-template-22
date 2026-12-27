@@ -1,5 +1,7 @@
 import { type Routes } from '@angular/router';
 
+import { pageGuards } from '@core/routing/guards/page-guards';
+
 export const routes: Routes = [
   {
     path: '',
@@ -7,13 +9,25 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        loadComponent: () => import('./features/home/pages/home/home').then((m) => m.Home),
-        title: 'Accueil',
+        canActivateChild: pageGuards,
+        children: [
+          {
+            path: '',
+            loadComponent: () => import('./features/home/pages/home/home').then((m) => m.Home),
+            title: 'Accueil',
+          },
+          {
+            path: 'a-propos',
+            loadChildren: () => import('./features/about/about.routes').then((m) => m.aboutRoutes),
+          },
+          { path: 'home', redirectTo: '', pathMatch: 'full' },
+        ],
+      },
+      {
+        path: '**',
+        loadComponent: () => import('./features/not-found/pages/not-found/not-found').then((m) => m.NotFound),
+        title: 'Page introuvable',
       },
     ],
-  },
-  {
-    path: '**',
-    redirectTo: '',
   },
 ];
