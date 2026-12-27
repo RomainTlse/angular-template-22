@@ -6,6 +6,19 @@
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <script>
+      // Applique le thème avant le premier affichage : choix mémorisé, sinon préférence du système.
+      (() => {
+        let stored = null;
+        try {
+          stored = localStorage.getItem('rm-theme');
+        } catch {
+          // Stockage bloqué par le navigateur.
+        }
+        const dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('app-dark', dark);
+      })();
+    </script>
   </head>
   <body>
     <app-root></app-root>

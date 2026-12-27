@@ -1,23 +1,111 @@
-<a class="layout__skip-link" href="#main-content" (click)="skipToContent($event)">Aller au contenu</a>
-<header>
-  <nav aria-label="Navigation principale">
-    <ul class="layout__menu">
+<a
+  class="layout__skip-link focus:rounded-rm-sm focus:bg-rm-surface focus:shadow-rm-md sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2"
+  href="#main-content"
+  (click)="skipToContent($event)"
+>
+  Aller au contenu
+</a>
+
+<ng-template #menu let-compact="compact">
+  <ul class="flex flex-col gap-1 p-3">
+    @for (link of links; track link.path) {
       <li>
         <a
-          routerLink="/"
-          routerLinkActive="layout__link--active"
+          class="rounded-rm-md text-rm-ink hover:bg-rm-soft hover:text-rm-ink aria-[current=page]:bg-rm-highlight aria-[current=page]:text-rm-on-highlight flex items-center gap-3 px-4 py-3 no-underline aria-[current=page]:font-bold"
+          [class.justify-center]="compact"
+          [routerLink]="link.path"
+          routerLinkActive
           ariaCurrentWhenActive="page"
-          [routerLinkActiveOptions]="{ exact: true }"
+          [routerLinkActiveOptions]="{ exact: link.exact }"
+          [attr.title]="compact ? link.label : null"
+          (click)="drawerOpen.set(false)"
         >
-          Accueil
+          <i class="pi {{ link.icon }}" aria-hidden="true"></i>
+          <span [class.sr-only]="compact">{{ link.label }}</span>
         </a>
       </li>
-      <li>
-        <a routerLink="/a-propos" routerLinkActive="layout__link--active" ariaCurrentWhenActive="page">À propos</a>
-      </li>
-    </ul>
+    }
+  </ul>
+</ng-template>
+
+<div class="flex min-h-dvh flex-col">
+  <header
+    class="border-rm-border bg-rm-surface sticky top-0 z-10 flex h-(--rm-header-height) items-center gap-3 border-b px-4"
+  >
+    <button
+      #menuButton
+      pButton
+      type="button"
+      severity="secondary"
+      class="text-rm-ink md:hidden"
+      [text]="true"
+      [rounded]="true"
+      [iconOnly]="true"
+      aria-label="Ouvrir le menu"
+      [attr.aria-expanded]="drawerOpen()"
+      (click)="drawerOpen.set(true)"
+    >
+      <i class="pi pi-bars" aria-hidden="true"></i>
+    </button>
+    <button
+      pButton
+      type="button"
+      severity="secondary"
+      class="text-rm-ink hidden md:inline-flex"
+      [text]="true"
+      [rounded]="true"
+      [iconOnly]="true"
+      aria-controls="main-navigation"
+      [attr.aria-label]="collapsed() ? 'Déployer le menu' : 'Réduire le menu'"
+      [attr.aria-expanded]="!collapsed()"
+      (click)="collapsed.set(!collapsed())"
+    >
+      <i class="pi pi-bars" aria-hidden="true"></i>
+    </button>
+    <span class="font-heading text-lg font-bold">{{ applicationName }}</span>
+    <button
+      pButton
+      type="button"
+      severity="secondary"
+      class="text-rm-ink ml-auto"
+      [text]="true"
+      [rounded]="true"
+      [iconOnly]="true"
+      [attr.aria-label]="theme.isDark() ? 'Activer le thème clair' : 'Activer le thème sombre'"
+      (click)="theme.toggle()"
+    >
+      <i class="pi" [class.pi-sun]="theme.isDark()" [class.pi-moon]="!theme.isDark()" aria-hidden="true"></i>
+    </button>
+  </header>
+
+  <div class="flex flex-1">
+    <nav
+      id="main-navigation"
+      class="border-rm-border bg-rm-sidebar hidden shrink-0 border-r md:block"
+      aria-label="Navigation principale"
+      [style.width]="collapsed() ? 'var(--rm-sidebar-collapsed-width)' : 'var(--rm-sidebar-width)'"
+    >
+      <div class="sticky top-(--rm-header-height)">
+        <ng-container [ngTemplateOutlet]="menu" [ngTemplateOutletContext]="{ compact: collapsed() }" />
+      </div>
+    </nav>
+
+    <div class="min-w-0 flex-1">
+      <main #content id="main-content" class="mx-auto max-w-(--rm-container-max) p-4 md:p-8" tabindex="-1">
+        <router-outlet />
+      </main>
+    </div>
+  </div>
+</div>
+
+<p-drawer
+  header="Menu"
+  ariaCloseLabel="Fermer le menu"
+  [visible]="drawerOpen()"
+  (visibleChange)="drawerOpen.set($event)"
+  (onHide)="restoreFocus()"
+>
+  <nav aria-label="Navigation principale">
+    <ng-container [ngTemplateOutlet]="menu" [ngTemplateOutletContext]="{ compact: false }" />
   </nav>
-</header>
-<main #content id="main-content" tabindex="-1">
-  <router-outlet />
-</main>
+</p-drawer>

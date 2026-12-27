@@ -40,7 +40,23 @@ Sur un fond `--rm-bg-surface-soft`, utiliser `--rm-text-*` ou `--rm-highlight-te
 
 ## Mode sombre
 
-La classe `app-dark` posée sur `<html>` active le thème sombre pour les tokens, Tailwind (`dark:`) et PrimeNG. Le bouton de bascule reste à créer avec le layout.
+La classe `app-dark` posée sur `<html>` active le thème sombre pour les tokens, Tailwind (`dark:`) et PrimeNG.
+
+- Un script de `index.html` applique le thème avant le premier affichage : choix mémorisé, sinon préférence du système (relue à chaque chargement).
+- Le bouton de l'en-tête bascule le thème avec le service `Theme` (`core/theme/services/theme.ts`), qui mémorise le choix sous la clé `rm-theme` de `localStorage`.
+- Une politique CSP qui interdit les scripts en ligne doit autoriser ce script.
+
+## Layout
+
+`MainLayout` fournit l'en-tête, le menu latéral et la zone de contenu (largeur limitée à `--rm-container-max`). Aucun pied de page n'est prévu.
+
+- À partir de `md` (820 px) : menu de 260 px, réductible à 78 px avec les icônes seules.
+- En dessous : menu dans un tiroir PrimeNG (`p-drawer`), fermé par Échap, le bouton de fermeture ou le choix d'une page.
+- Les entrées du menu, avec leur icône, sont déclarées dans `links` (`main-layout.ts`).
+
+## Icônes
+
+PrimeIcons (`<i class="pi pi-home" aria-hidden="true"></i>`). Une icône seule dans un bouton exige un `aria-label` sur le bouton. Rester sur la version 7, sous licence MIT : la version 8 change de licence.
 
 ## PrimeNG et composants `rm-`
 

@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { type RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
-const APPLICATION_NAME = 'Angular Template';
+export const APPLICATION_NAME = 'Angular Template';
 
 @Injectable()
 export class AppTitleStrategy extends TitleStrategy {

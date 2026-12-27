@@ -55,7 +55,7 @@ Un guard côté navigateur guide la navigation, mais ne protège pas les donnée
 
 1. Créer le composant dans `features/<feature>/pages/<page>/`.
 2. Déclarer la route avec son `title` dans le groupe des pages de `app.routes.ts`, ou dans `<feature>.routes.ts`.
-3. Ajouter le lien dans `main-layout.html` si la page doit figurer au menu.
+3. Ajouter une entrée dans `links` (`main-layout.ts`) si la page doit figurer au menu.
 4. Compléter `app.routes.spec.ts`.
 
 La fonctionnalité `about` est l'exemple minimal à copier.

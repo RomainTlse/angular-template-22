@@ -19,6 +19,8 @@
   --color-rm-on-accent: var(--rm-text-on-accent);
   --color-rm-poudre: var(--rm-accent-secondary);
   --color-rm-ardoise: var(--rm-neutral-slate);
+  --color-rm-highlight: var(--rm-highlight-bg);
+  --color-rm-on-highlight: var(--rm-highlight-text);
   --color-rm-border: var(--rm-border-subtle);
   --color-rm-border-strong: var(--rm-border-strong);
   --color-rm-border-control: var(--rm-border-control);
