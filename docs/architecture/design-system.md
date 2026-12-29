@@ -86,3 +86,13 @@ La couleur seule ne signale jamais une erreur :
 ```
 
 Les sévérités `secondary`, `success`, `info`, `warn` et `danger` suivent le thème. Ne pas utiliser `help`, dont le violet n'appartient pas à la charte.
+
+## Documentation interactive avec Storybook
+
+Lancer Storybook avec `npm run storybook` (port `6006`) ou générer son site statique avec `npm run build-storybook`. Les fichiers Storybook sont rangés dans `stories/`, en dehors de `src/`, pour ne pas inclure les exemples dans le build applicatif.
+
+- Les histoires réutilisent `src/styles/tailwind.css`, les polices, PrimeIcons et le preset `RmPreset` : elles reflètent donc le thème de l'application.
+- Le sélecteur de thème de la barre d'outils permet de vérifier les modes clair et sombre.
+- L'addon d'accessibilité signale certains problèmes automatisables ; il ne remplace pas la vérification manuelle du clavier, du focus et des lecteurs d'écran.
+- Documenter et composer directement les composants PrimeNG. Créer un composant `rm-` seulement s'il apporte un comportement ou une règle de composition réutilisable ; ne pas créer un simple doublon visuel.
+- Ajouter une histoire `autodocs` par composant réutilisable, avec des exemples d'états et des descriptions concises. Les exemples de fondations documentent les tokens sans redéfinir leurs valeurs.

@@ -65,29 +65,31 @@ src/
 
 ## Commandes npm
 
-| Commande                | Fonction                                                                              |
-| ----------------------- | ------------------------------------------------------------------------------------- |
-| `npm start`             | Serveur Angular local                                                                 |
-| `npm run start:mocks`   | Serveur de développement avec les mocks MSW                                           |
-| `npm run build`         | Build Angular standard                                                                |
-| `npm run build:prod`    | Build de production                                                                   |
-| `npm run watch`         | Build développement en surveillance                                                   |
-| `npm run typecheck`     | Build Angular de développement, incluant la compilation et les vérifications de types |
-| `npm test`              | Tests unitaires Angular/Vitest                                                        |
-| `npm run test:ci`       | Tests unitaires sans surveillance                                                     |
-| `npm run test:coverage` | Tests unitaires avec couverture                                                       |
-| `npm run test:e2e`      | Tests Playwright                                                                      |
-| `npm run lint`          | ESLint via Angular CLI                                                                |
-| `npm run lint:fix`      | Corrections ESLint automatiques                                                       |
-| `npm run lint:styles`   | Stylelint CSS, SCSS et Sass                                                           |
-| `npm run check:ci`      | Vérifications qualité exécutées par la CI                                             |
-| `npm run format`        | Formatage Prettier                                                                    |
-| `npm run format:check`  | Vérification Prettier                                                                 |
-| `npm run knip`          | Détection de fichiers, exports et dépendances inutilisés                              |
-| `npm run audit`         | Audit des dépendances de production (high+)                                           |
-| `npm run audit:full`    | Audit de toutes les dépendances (high+)                                               |
-| `npm run commit`        | Assistant Conventional Commits (`czg`)                                                |
-| `npm run commitlint`    | Lance Commitlint (message à fournir)                                                  |
+| Commande                  | Fonction                                                                              |
+| ------------------------- | ------------------------------------------------------------------------------------- |
+| `npm start`               | Serveur Angular local                                                                 |
+| `npm run start:mocks`     | Serveur de développement avec les mocks MSW                                           |
+| `npm run build`           | Build Angular standard                                                                |
+| `npm run build:prod`      | Build de production                                                                   |
+| `npm run watch`           | Build développement en surveillance                                                   |
+| `npm run typecheck`       | Build Angular de développement, incluant la compilation et les vérifications de types |
+| `npm test`                | Tests unitaires Angular/Vitest                                                        |
+| `npm run test:ci`         | Tests unitaires sans surveillance                                                     |
+| `npm run test:coverage`   | Tests unitaires avec couverture                                                       |
+| `npm run test:e2e`        | Tests Playwright                                                                      |
+| `npm run storybook`       | Lance l'atelier de documentation UI sur le port 6006                                  |
+| `npm run build-storybook` | Génère le site Storybook statique dans `storybook-static/`                            |
+| `npm run lint`            | ESLint via Angular CLI                                                                |
+| `npm run lint:fix`        | Corrections ESLint automatiques                                                       |
+| `npm run lint:styles`     | Stylelint CSS, SCSS et Sass                                                           |
+| `npm run check:ci`        | Vérifications qualité exécutées par la CI                                             |
+| `npm run format`          | Formatage Prettier                                                                    |
+| `npm run format:check`    | Vérification Prettier                                                                 |
+| `npm run knip`            | Détection de fichiers, exports et dépendances inutilisés                              |
+| `npm run audit`           | Audit des dépendances de production (high+)                                           |
+| `npm run audit:full`      | Audit de toutes les dépendances (high+)                                               |
+| `npm run commit`          | Assistant Conventional Commits (`czg`)                                                |
+| `npm run commitlint`      | Lance Commitlint (message à fournir)                                                  |
 
 ## Tests
 

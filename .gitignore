@@ -2,6 +2,7 @@
 
 # Compiled output
 /dist
+/storybook-static
 /public/config/app-config.local.json
 /tmp
 /out-tsc

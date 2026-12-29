@@ -9,7 +9,6 @@
   // Copié comme asset Angular uniquement pour la configuration mocks.
   "ignore": ["src/mocks/mockServiceWorker.js"],
   "ignoreDependencies": [
-    "@angular/forms",
     "@semantic-release/commit-analyzer",
     "@semantic-release/github",
     "@semantic-release/release-notes-generator",
