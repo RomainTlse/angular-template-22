@@ -66,6 +66,7 @@ const textPairs = [
   ['highlight-text', 'highlight-bg'],
   ...states.flatMap((state) => [
     [`state-${state}`, 'bg-surface'],
+    [`state-${state}`, 'bg-page'],
     [`state-${state}`, `state-${state}-bg`],
     ['bg-surface', `state-${state}`],
     ['text-primary', `state-${state}-bg`],

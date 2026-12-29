@@ -63,4 +63,26 @@ PrimeIcons (`<i class="pi pi-home" aria-hidden="true"></i>`). Une icône seule d
 - Personnaliser PrimeNG dans `rm-preset.ts`, pas par surcharge de ses classes CSS.
 - Ne pas ré-encapsuler un composant PrimeNG sans comportement propre à ajouter.
 - Les composants personnalisés utilisent le sélecteur `rm-` et des fichiers sans suffixe.
-- Les variantes `outlined`, `text` et `link` des boutons de sévérité gardent encore les couleurs d'Aura.
+
+## États des composants
+
+PrimeNG les fournit avec les tokens du thème : ne pas les redéfinir dans les composants.
+
+| État       | Usage                                                                |
+| ---------- | -------------------------------------------------------------------- |
+| Survol     | Automatique                                                          |
+| Focus      | Contour de 3 px en `--rm-border-focus`, ne jamais le supprimer       |
+| Désactivé  | Attribut `disabled` ; le contraste réduit est admis par WCAG         |
+| Invalide   | `[invalid]` sur le champ, avec un message d'erreur lié               |
+| Chargement | `[loading]` sur `p-button` et `p-table`, pour éviter un double envoi |
+
+La couleur seule ne signale jamais une erreur :
+
+```html
+<input pInputText id="email" [invalid]="isInvalid" [attr.aria-invalid]="isInvalid" aria-describedby="email-error" />
+@if (isInvalid) {
+<small id="email-error" class="text-rm-danger">Saisissez une adresse e-mail.</small>
+}
+```
+
+Les sévérités `secondary`, `success`, `info`, `warn` et `danger` suivent le thème. Ne pas utiliser `help`, dont le violet n'appartient pas à la charte.

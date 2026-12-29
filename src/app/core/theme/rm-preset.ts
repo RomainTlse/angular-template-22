@@ -49,6 +49,21 @@ const neutralButton = {
   activeColor: token('highlight-text'),
 };
 
+// Variantes `text` et `outlined` : couleur de l'état sur le fond de la page, fond doux au survol.
+const textButton = (state: string) => ({
+  color: token(`state-${state}`),
+  hoverBackground: token(`state-${state}-bg`),
+  activeBackground: token(`state-${state}-bg`),
+});
+
+const outlinedButton = (state: string) => ({ ...textButton(state), borderColor: token(`state-${state}`) });
+
+const neutralTextButton = {
+  color: token('text-secondary'),
+  hoverBackground: token('bg-surface-hover'),
+  activeBackground: token('bg-surface-hover'),
+};
+
 const toastSeverity = (state: string) => ({
   background: token(`state-${state}-bg`),
   borderColor: token(`state-${state}`),
@@ -61,7 +76,15 @@ const toastSeverity = (state: string) => ({
   },
 });
 
+const messageSeverity = (state: string) => ({
+  ...toastSeverity(state),
+  outlined: { color: token(`state-${state}`), borderColor: token(`state-${state}`) },
+  simple: { color: token(`state-${state}`) },
+});
+
 const statusTag = (state: string) => ({ background: token(`state-${state}-bg`), color: token(`state-${state}`) });
+
+const statusBadge = (state: string) => ({ background: token(`state-${state}`), color: token('bg-surface') });
 
 export const RmPreset = definePreset(Aura, {
   semantic: {
@@ -149,6 +172,20 @@ export const RmPreset = definePreset(Aura, {
         warn: severityButton('warning'),
         danger: severityButton('danger'),
       },
+      outlined: {
+        secondary: { ...neutralTextButton, borderColor: token('border-strong') },
+        success: outlinedButton('success'),
+        info: outlinedButton('info'),
+        warn: outlinedButton('warning'),
+        danger: outlinedButton('danger'),
+      },
+      text: {
+        secondary: neutralTextButton,
+        success: textButton('success'),
+        info: textButton('info'),
+        warn: textButton('warning'),
+        danger: textButton('danger'),
+      },
     },
     card: {
       root: { borderRadius: token('radius-lg'), shadow: token('shadow-sm') },
@@ -194,6 +231,24 @@ export const RmPreset = definePreset(Aura, {
       info: statusTag('info'),
       warn: statusTag('warning'),
       danger: statusTag('danger'),
+    },
+    message: {
+      root: { borderRadius: token('radius-md') },
+      success: messageSeverity('success'),
+      info: messageSeverity('info'),
+      warn: messageSeverity('warning'),
+      error: messageSeverity('danger'),
+    },
+    badge: {
+      success: statusBadge('success'),
+      info: statusBadge('info'),
+      warn: statusBadge('warning'),
+      danger: statusBadge('danger'),
+    },
+    toggleswitch: {
+      // Éteint, l'interrupteur doit rester visible (3:1) comme la bordure d'un champ.
+      root: { background: token('border-control'), hoverBackground: token('border-control-hover') },
+      handle: { background: token('bg-surface'), hoverBackground: token('bg-surface') },
     },
     checkbox: { root: { borderRadius: token('radius-xs') } },
   },
