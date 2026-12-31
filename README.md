@@ -137,6 +137,10 @@ L'audit des écrans et de la navigation existants, les dimensions vérifiées et
 
 Les conventions Angular Signal Forms et les contrôles partagés `rm-` sont décrits dans [l'architecture des formulaires](docs/architecture/forms.md).
 
+## Internationalisation
+
+L’application propose le français et l’anglais, avec changement de langue persistant et traductions PrimeNG synchronisées. Voir les [conventions d’internationalisation](docs/architecture/internationalization.md).
+
 ## Erreurs et notifications
 
 Les couleurs, polices et thèmes PrimeNG et Tailwind proviennent des mêmes tokens. Voir le [design system `rm-`](docs/architecture/design-system.md).

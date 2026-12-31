@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { MessageService } from 'primeng/api';
 import { vi } from 'vitest';
 
+import { translocoTestingModule } from '../../../../testing/transloco-testing';
 import { NotificationService } from './notification';
 
 describe('NotificationService', () => {
@@ -12,6 +13,7 @@ describe('NotificationService', () => {
     vi.useFakeTimers();
     add.mockClear();
     TestBed.configureTestingModule({
+      imports: [translocoTestingModule()],
       providers: [NotificationService, { provide: MessageService, useValue: { add } }],
     });
     service = TestBed.inject(NotificationService);

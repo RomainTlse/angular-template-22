@@ -14,7 +14,7 @@
     optionLabel="label"
     optionValue="value"
     optionDisabled="disabled"
-    [placeholder]="placeholder()"
+    [placeholder]="placeholder() || ('forms.select.multiPlaceholder' | transloco)"
     [name]="name() || inputId()"
     [filter]="filter()"
     [showClear]="showClear()"

@@ -3,14 +3,18 @@ import { TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { provideRouter, TitleStrategy } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { TranslocoService } from '@jsverse/transloco';
+import { providePrimeNG } from 'primeng/config';
 
+import { translocoTestingModule } from '../testing/transloco-testing';
 import { routes } from './app.routes';
 import { AppTitleStrategy } from '@core/routing/services/app-title-strategy';
 
 describe('Application routes', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideRouter(routes), { provide: TitleStrategy, useClass: AppTitleStrategy }],
+      imports: [translocoTestingModule()],
+      providers: [provideRouter(routes), providePrimeNG(), { provide: TitleStrategy, useClass: AppTitleStrategy }],
     });
   });
 
@@ -52,5 +56,15 @@ describe('Application routes', () => {
     await harness.navigateByUrl('/a-propos');
 
     expect(TestBed.inject(Title).getTitle()).toBe('À propos | Angular Template');
+  });
+
+  it('updates the current page title when the language changes', async () => {
+    const harness = await visit('/a-propos');
+
+    TestBed.inject(TranslocoService).setActiveLang('en');
+    await harness.fixture.whenStable();
+
+    expect(heading(harness)).toContain('About');
+    expect(TestBed.inject(Title).getTitle()).toBe('About | Angular Template');
   });
 });

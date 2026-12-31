@@ -1,0 +1,191 @@
+{
+  "application": {
+    "name": "Angular Template"
+  },
+  "language": {
+    "switchToEnglish": "Switch to English",
+    "switchToFrench": "Switch to French"
+  },
+  "navigation": {
+    "skipToContent": "Skip to content",
+    "home": "Home",
+    "about": "About",
+    "openMenu": "Open menu",
+    "expandMenu": "Expand menu",
+    "collapseMenu": "Collapse menu",
+    "enableLightTheme": "Switch to light theme",
+    "enableDarkTheme": "Switch to dark theme",
+    "main": "Main navigation",
+    "menu": "Menu",
+    "closeMenu": "Close menu"
+  },
+  "pages": {
+    "home": {
+      "title": "Home",
+      "heading": "Welcome to our application",
+      "description": "Angular 22 is up and running!"
+    },
+    "about": {
+      "title": "About",
+      "description": "This example page is lazy-loaded."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "The requested address does not exist or has been moved.",
+      "backHome": "Back to home"
+    }
+  },
+  "notifications": {
+    "summary": {
+      "success": "Success",
+      "info": "Information",
+      "warning": "Warning",
+      "error": "Error",
+      "critical": "Critical error"
+    }
+  },
+  "errors": {
+    "unexpected": "An unexpected error occurred. Reload the page if the problem persists.",
+    "api": {
+      "bad-request": "The request is invalid.",
+      "validation": "Some information is invalid. Check your input.",
+      "conflict": "This operation conflicts with the current data. Refresh the page and try again.",
+      "unauthorized": "Please sign in.",
+      "forbidden": "You do not have the required permissions.",
+      "not-found": "The requested resource could not be found.",
+      "server": "An error occurred. Please try again.",
+      "network": "Connection failed. Check your network connection.",
+      "timeout": "The request timed out. Please try again.",
+      "invalid-response": "The server response is invalid.",
+      "unknown": "An error occurred. Please try again."
+    }
+  },
+  "forms": {
+    "select": {
+      "placeholder": "Select an option",
+      "multiPlaceholder": "Select one or more options"
+    },
+    "date": {
+      "placeholder": "MM/DD/YYYY"
+    },
+    "validation": {
+      "email": "Enter a valid email address.",
+      "max": "The value is too large.",
+      "maxLength": "The value is too long.",
+      "min": "The value is too small.",
+      "minLength": "The value is too short.",
+      "pattern": "The value has an invalid format.",
+      "required": "This field is required.",
+      "invalid": "The entered value is invalid."
+    }
+  },
+  "primeng": {
+    "startsWith": "Starts with",
+    "contains": "Contains",
+    "notContains": "Does not contain",
+    "endsWith": "Ends with",
+    "equals": "Equals",
+    "notEquals": "Does not equal",
+    "noFilter": "No filter",
+    "lt": "Less than",
+    "lte": "Less than or equal to",
+    "gt": "Greater than",
+    "gte": "Greater than or equal to",
+    "is": "Is",
+    "isNot": "Is not",
+    "before": "Before",
+    "after": "After",
+    "dateIs": "Date is",
+    "dateIsNot": "Date is not",
+    "dateBefore": "Date is before",
+    "dateAfter": "Date is after",
+    "clear": "Clear",
+    "apply": "Apply",
+    "matchAll": "Match all rules",
+    "matchAny": "Match any rule",
+    "addRule": "Add rule",
+    "removeRule": "Remove rule",
+    "accept": "Accept",
+    "reject": "Reject",
+    "choose": "Choose",
+    "upload": "Upload",
+    "cancel": "Cancel",
+    "completed": "Completed",
+    "pending": "Pending",
+    "chooseYear": "Choose year",
+    "chooseMonth": "Choose month",
+    "chooseDate": "Choose date",
+    "prevDecade": "Previous decade",
+    "nextDecade": "Next decade",
+    "prevYear": "Previous year",
+    "nextYear": "Next year",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "prevHour": "Previous hour",
+    "nextHour": "Next hour",
+    "prevMinute": "Previous minute",
+    "nextMinute": "Next minute",
+    "prevSecond": "Previous second",
+    "nextSecond": "Next second",
+    "am": "AM",
+    "pm": "PM",
+    "today": "Today",
+    "weekHeader": "Wk",
+    "firstDayOfWeek": 0,
+    "dateFormat": "mm/dd/yy",
+    "weak": "Weak",
+    "medium": "Medium",
+    "strong": "Strong",
+    "passwordPrompt": "Enter a password",
+    "emptyFilterMessage": "No results found",
+    "searchMessage": "{0} results are available",
+    "selectionMessage": "{0} items selected",
+    "emptySelectionMessage": "No items selected",
+    "emptySearchMessage": "No results found",
+    "emptyMessage": "No options available",
+    "dayNames": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "dayNamesShort": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "dayNamesMin": ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
+    "monthNames": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "monthNamesShort": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "aria": {
+      "trueLabel": "True",
+      "falseLabel": "False",
+      "nullLabel": "Not selected",
+      "selectAll": "All items selected",
+      "unselectAll": "All items unselected",
+      "close": "Close",
+      "previous": "Previous",
+      "next": "Next",
+      "navigation": "Navigation",
+      "firstPageLabel": "First page",
+      "lastPageLabel": "Last page",
+      "nextPageLabel": "Next page",
+      "prevPageLabel": "Previous page",
+      "rowsPerPageLabel": "Rows per page",
+      "jumpToPageDropdownLabel": "Jump to page (dropdown)",
+      "jumpToPageInputLabel": "Jump to page (input)",
+      "selectRow": "Row selected",
+      "unselectRow": "Row unselected",
+      "expandRow": "Row expanded",
+      "collapseRow": "Row collapsed",
+      "showFilterMenu": "Show filter menu",
+      "hideFilterMenu": "Hide filter menu",
+      "filterOperator": "Filter operator",
+      "filterConstraint": "Filter constraint"
+    }
+  }
+}

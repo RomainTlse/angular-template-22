@@ -4,25 +4,26 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ButtonDirective } from 'primeng/button';
 import { Drawer } from 'primeng/drawer';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { filter } from 'rxjs';
 
-import { APPLICATION_NAME } from '@core/routing/services/app-title-strategy';
+import { Language } from '@core/i18n/services/language';
 import { Theme } from '@core/theme/services/theme';
 
 const toPath = (url: string): string => url.replace(/[?#].*$/, '');
 
 @Component({
-  imports: [ButtonDirective, Drawer, NgTemplateOutlet, RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [ButtonDirective, Drawer, NgTemplateOutlet, RouterLink, RouterLinkActive, RouterOutlet, TranslocoPipe],
   selector: 'app-main-layout',
   templateUrl: './main-layout.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MainLayout {
   protected readonly theme = inject(Theme);
-  protected readonly applicationName = APPLICATION_NAME;
+  protected readonly language = inject(Language);
   protected readonly links = [
-    { path: '/', label: 'Accueil', icon: 'pi-home', exact: true },
-    { path: '/a-propos', label: 'À propos', icon: 'pi-info-circle', exact: false },
+    { path: '/', labelKey: 'navigation.home', icon: 'pi-home', exact: true },
+    { path: '/a-propos', labelKey: 'navigation.about', icon: 'pi-info-circle', exact: false },
   ];
   protected readonly collapsed = signal(false);
   protected readonly drawerOpen = signal(false);
@@ -60,5 +61,9 @@ export class MainLayout {
     if (document.activeElement !== this.content().nativeElement) {
       this.menuButton().nativeElement.focus();
     }
+  }
+
+  protected toggleLanguage(): void {
+    this.language.setLanguage(this.language.activeLanguage() === 'fr' ? 'en' : 'fr');
   }
 }

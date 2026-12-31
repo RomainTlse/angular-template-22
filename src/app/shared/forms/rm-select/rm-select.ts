@@ -2,9 +2,10 @@ import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input
 import { FormsModule } from '@angular/forms';
 import type { FormValueControl, ValidationError } from '@angular/forms/signals';
 import { Select } from 'primeng/select';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 import { RmFormField } from '../rm-form-field/rm-form-field';
-import { getFormValidationMessages } from '../utils/form-validation-messages';
+import { FormValidationMessages } from '../utils/form-validation-messages';
 
 export interface RmSelectOption<TValue> {
   readonly disabled?: boolean;
@@ -14,12 +15,13 @@ export interface RmSelectOption<TValue> {
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, RmFormField, Select],
+  imports: [FormsModule, RmFormField, Select, TranslocoPipe],
   selector: 'rm-select',
   templateUrl: './rm-select.html',
 })
 export class RmSelect<TValue> implements FormValueControl<TValue | null> {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly formValidationMessages = inject(FormValidationMessages);
   readonly description = input('');
   readonly disabled = input(false);
   readonly errors = input<readonly ValidationError.WithOptionalFieldTree[]>([]);
@@ -29,7 +31,7 @@ export class RmSelect<TValue> implements FormValueControl<TValue | null> {
   readonly label = input.required<string>();
   readonly name = input('');
   readonly options = input<RmSelectOption<TValue>[]>([]);
-  readonly placeholder = input('Sélectionnez une option');
+  readonly placeholder = input('');
   readonly readonly = input(false);
   readonly required = input(false);
   readonly showClear = input(true);
@@ -50,7 +52,7 @@ export class RmSelect<TValue> implements FormValueControl<TValue | null> {
 
     return ids.join(' ') || null;
   });
-  readonly errorMessages = computed(() => getFormValidationMessages(this.errors()));
+  readonly errorMessages = computed(() => this.formValidationMessages.get(this.errors()));
   readonly selectPassThrough = computed(() => ({
     label: {
       'aria-describedby': this.describedBy() ?? undefined,

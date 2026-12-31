@@ -1,4 +1,5 @@
 import { inject, Injectable } from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { MessageService } from 'primeng/api';
 
 export type NotificationSeverity = 'success' | 'info' | 'warning' | 'error';
@@ -8,26 +9,53 @@ const duplicateWindowMs = 2_500;
 @Injectable({ providedIn: 'root' })
 export class NotificationService {
   private readonly messageService = inject(MessageService);
+  private readonly transloco = inject(TranslocoService);
   private readonly recentMessages = new Map<string, ReturnType<typeof setTimeout>>();
 
   success(detail: string): void {
-    this.show({ severity: 'success', summary: 'Succès', detail, life: 4_000 });
+    this.show({
+      severity: 'success',
+      summary: this.transloco.translate('notifications.summary.success'),
+      detail,
+      life: 4_000,
+    });
   }
 
   info(detail: string): void {
-    this.show({ severity: 'info', summary: 'Information', detail, life: 5_000 });
+    this.show({
+      severity: 'info',
+      summary: this.transloco.translate('notifications.summary.info'),
+      detail,
+      life: 5_000,
+    });
   }
 
   warning(detail: string): void {
-    this.show({ severity: 'warning', summary: 'Attention', detail, life: 7_000 });
+    this.show({
+      severity: 'warning',
+      summary: this.transloco.translate('notifications.summary.warning'),
+      detail,
+      life: 7_000,
+    });
   }
 
   error(detail: string): void {
-    this.show({ severity: 'error', summary: 'Erreur', detail, life: 8_000 });
+    this.show({
+      severity: 'error',
+      summary: this.transloco.translate('notifications.summary.error'),
+      detail,
+      life: 8_000,
+    });
   }
 
   critical(detail: string): void {
-    this.show({ severity: 'error', summary: 'Erreur critique', detail, life: 0, sticky: true });
+    this.show({
+      severity: 'error',
+      summary: this.transloco.translate('notifications.summary.critical'),
+      detail,
+      life: 0,
+      sticky: true,
+    });
   }
 
   private show(notification: {

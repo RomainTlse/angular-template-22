@@ -3,6 +3,7 @@ import { vi } from 'vitest';
 
 import { ApiError } from '@core/http/models/api-error';
 import { NotificationService } from '@core/notifications/services/notification';
+import { translocoTestingModule } from '../../../../testing/transloco-testing';
 import { ErrorHandlingService } from './error-handling';
 
 describe('ErrorHandlingService', () => {
@@ -16,6 +17,7 @@ describe('ErrorHandlingService', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     TestBed.configureTestingModule({
+      imports: [translocoTestingModule()],
       providers: [ErrorHandlingService, { provide: NotificationService, useValue: notifications }],
     });
     service = TestBed.inject(ErrorHandlingService);

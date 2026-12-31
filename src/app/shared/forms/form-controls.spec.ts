@@ -2,8 +2,10 @@ import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { form, FormField, required } from '@angular/forms/signals';
 import { By } from '@angular/platform-browser';
+import { providePrimeNG } from 'primeng/config';
 import { Select } from 'primeng/select';
 
+import { translocoTestingModule } from '../../../testing/transloco-testing';
 import { RmCheckbox, RmDatePicker, RmMultiSelect, RmRadioButton, RmSelect, RmTextarea } from './index';
 import type { RmRadioOption } from './rm-radio-button/rm-radio-button';
 import type { RmSelectOption } from './rm-select/rm-select';
@@ -75,6 +77,13 @@ class FormControlsHost {
     required(path.notes, { message: 'Saisissez une note.' });
   });
 }
+
+beforeEach(() => {
+  TestBed.configureTestingModule({
+    imports: [translocoTestingModule()],
+    providers: [providePrimeNG()],
+  });
+});
 
 it('associates labels with all six rendered controls', () => {
   const fixture = TestBed.createComponent(FormControlsHost);

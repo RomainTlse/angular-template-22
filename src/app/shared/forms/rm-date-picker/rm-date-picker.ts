@@ -1,20 +1,22 @@
 import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, model, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import type { FormValueControl, ValidationError } from '@angular/forms/signals';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { DatePicker } from 'primeng/datepicker';
 
 import { RmFormField } from '../rm-form-field/rm-form-field';
-import { getFormValidationMessages } from '../utils/form-validation-messages';
+import { FormValidationMessages } from '../utils/form-validation-messages';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePicker, FormsModule, RmFormField],
+  imports: [DatePicker, FormsModule, RmFormField, TranslocoPipe],
   selector: 'rm-date-picker',
   templateUrl: './rm-date-picker.html',
 })
 export class RmDatePicker implements FormValueControl<Date | null> {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  readonly dateFormat = input('dd/mm/yy');
+  private readonly formValidationMessages = inject(FormValidationMessages);
+  readonly dateFormat = input('');
   readonly description = input('');
   readonly disabled = input(false);
   readonly errors = input<readonly ValidationError.WithOptionalFieldTree[]>([]);
@@ -24,7 +26,7 @@ export class RmDatePicker implements FormValueControl<Date | null> {
   readonly maxDate = input<Date | undefined>();
   readonly minDate = input<Date | undefined>();
   readonly name = input('');
-  readonly placeholder = input('JJ/MM/AAAA');
+  readonly placeholder = input('');
   readonly readonly = input(false);
   readonly required = input(false);
   readonly showClear = input(true);
@@ -46,7 +48,7 @@ export class RmDatePicker implements FormValueControl<Date | null> {
 
     return ids.join(' ') || null;
   });
-  readonly errorMessages = computed(() => getFormValidationMessages(this.errors()));
+  readonly errorMessages = computed(() => this.formValidationMessages.get(this.errors()));
   readonly datePickerPassThrough = computed(() => ({
     pcInputText: {
       root: {

@@ -87,7 +87,7 @@ Le champ édite une chaîne et accepte les propriétés `rows`, `maxLength` et `
 ## Validation et expérience utilisateur
 
 - Déclarer les règles et leurs messages dans le schéma Signal Forms, pas dans les composants de présentation.
-- Les messages de validation personnalisés sont affichés tels quels ; les erreurs connues sans message ont un libellé français centralisé dans `form-validation-messages.ts`. Les erreurs inconnues utilisent un texte générique.
+- Les messages de validation personnalisés sont affichés tels quels ; pour qu’ils suivent le changement de langue, ne fournissez pas de message localisé en dur. Les erreurs connues sans message utilisent les clés de traduction centralisées dans `form-validation-messages.ts` ; les erreurs inconnues utilisent un texte générique traduit.
 - Les messages et l'état invalide n'apparaissent qu'après que le champ est touché et invalide. Lors de l'envoi, utiliser l'API Signal Forms de soumission pour faire apparaître les erreurs pertinentes.
 - Le label est associé à l'ID du contrôle ; les descriptions et erreurs sont reliées avec `aria-describedby`. Le contrôle invalide expose aussi `aria-invalid` et PrimeNG reçoit son état visuel `invalid`.
 - Les contrôles n'envoient pas de requête et ne préviennent pas les doubles soumissions : ces responsabilités restent à la fonctionnalité qui possède le formulaire.

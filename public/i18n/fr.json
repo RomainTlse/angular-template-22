@@ -1,0 +1,204 @@
+{
+  "application": {
+    "name": "Angular Template"
+  },
+  "language": {
+    "switchToEnglish": "Passer à l’anglais",
+    "switchToFrench": "Passer au français"
+  },
+  "navigation": {
+    "skipToContent": "Aller au contenu",
+    "home": "Accueil",
+    "about": "À propos",
+    "openMenu": "Ouvrir le menu",
+    "expandMenu": "Déployer le menu",
+    "collapseMenu": "Réduire le menu",
+    "enableLightTheme": "Activer le thème clair",
+    "enableDarkTheme": "Activer le thème sombre",
+    "main": "Navigation principale",
+    "menu": "Menu",
+    "closeMenu": "Fermer le menu"
+  },
+  "pages": {
+    "home": {
+      "title": "Accueil",
+      "heading": "Bienvenue sur notre application",
+      "description": "Angular 22 est opérationnel !"
+    },
+    "about": {
+      "title": "À propos",
+      "description": "Cette page d'exemple est chargée à la demande."
+    },
+    "notFound": {
+      "title": "Page introuvable",
+      "description": "L'adresse demandée n'existe pas ou a été déplacée.",
+      "backHome": "Retourner à l’accueil"
+    }
+  },
+  "notifications": {
+    "summary": {
+      "success": "Succès",
+      "info": "Information",
+      "warning": "Attention",
+      "error": "Erreur",
+      "critical": "Erreur critique"
+    }
+  },
+  "errors": {
+    "unexpected": "Une erreur inattendue est survenue. Rechargez la page si le problème persiste.",
+    "api": {
+      "bad-request": "La demande est invalide.",
+      "validation": "Certaines informations ne sont pas valides. Vérifiez votre saisie.",
+      "conflict": "Cette opération est en conflit avec les données actuelles. Actualisez la page puis réessayez.",
+      "unauthorized": "Veuillez vous authentifier.",
+      "forbidden": "Vous ne disposez pas des droits nécessaires.",
+      "not-found": "La ressource demandée est introuvable.",
+      "server": "Une erreur est survenue. Veuillez réessayer.",
+      "network": "Connexion impossible. Vérifiez votre connexion réseau.",
+      "timeout": "La requête a expiré. Veuillez réessayer.",
+      "invalid-response": "La réponse du serveur est invalide.",
+      "unknown": "Une erreur est survenue. Veuillez réessayer."
+    }
+  },
+  "forms": {
+    "select": {
+      "placeholder": "Sélectionnez une option",
+      "multiPlaceholder": "Sélectionnez une ou plusieurs options"
+    },
+    "date": {
+      "placeholder": "JJ/MM/AAAA"
+    },
+    "validation": {
+      "email": "Saisissez une adresse e-mail valide.",
+      "max": "La valeur est trop grande.",
+      "maxLength": "La valeur est trop longue.",
+      "min": "La valeur est trop petite.",
+      "minLength": "La valeur est trop courte.",
+      "pattern": "Le format de cette valeur est invalide.",
+      "required": "Ce champ est obligatoire.",
+      "invalid": "La valeur saisie est invalide."
+    }
+  },
+  "primeng": {
+    "startsWith": "Commence par",
+    "contains": "Contient",
+    "notContains": "Ne contient pas",
+    "endsWith": "Se termine par",
+    "equals": "Égal à",
+    "notEquals": "Différent de",
+    "noFilter": "Aucun filtre",
+    "lt": "Inférieur à",
+    "lte": "Inférieur ou égal à",
+    "gt": "Supérieur à",
+    "gte": "Supérieur ou égal à",
+    "is": "Est",
+    "isNot": "N'est pas",
+    "before": "Avant",
+    "after": "Après",
+    "dateIs": "La date est",
+    "dateIsNot": "La date n'est pas",
+    "dateBefore": "Date antérieure au",
+    "dateAfter": "Date postérieure au",
+    "clear": "Effacer",
+    "apply": "Appliquer",
+    "matchAll": "Correspond à toutes les règles",
+    "matchAny": "Correspond à au moins une règle",
+    "addRule": "Ajouter une règle",
+    "removeRule": "Supprimer la règle",
+    "accept": "Accepter",
+    "reject": "Refuser",
+    "choose": "Choisir",
+    "upload": "Téléverser",
+    "cancel": "Annuler",
+    "completed": "Terminé",
+    "pending": "En attente",
+    "chooseYear": "Choisir l'année",
+    "chooseMonth": "Choisir le mois",
+    "chooseDate": "Choisir une date",
+    "prevDecade": "Décennie précédente",
+    "nextDecade": "Décennie suivante",
+    "prevYear": "Année précédente",
+    "nextYear": "Année suivante",
+    "prevMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "prevHour": "Heure précédente",
+    "nextHour": "Heure suivante",
+    "prevMinute": "Minute précédente",
+    "nextMinute": "Minute suivante",
+    "prevSecond": "Seconde précédente",
+    "nextSecond": "Seconde suivante",
+    "am": "AM",
+    "pm": "PM",
+    "today": "Aujourd'hui",
+    "weekHeader": "Sem.",
+    "firstDayOfWeek": 1,
+    "dateFormat": "dd/mm/yy",
+    "weak": "Faible",
+    "medium": "Moyen",
+    "strong": "Fort",
+    "passwordPrompt": "Saisissez un mot de passe",
+    "emptyFilterMessage": "Aucun résultat trouvé",
+    "searchMessage": "{0} résultats disponibles",
+    "selectionMessage": "{0} éléments sélectionnés",
+    "emptySelectionMessage": "Aucun élément sélectionné",
+    "emptySearchMessage": "Aucun résultat trouvé",
+    "emptyMessage": "Aucune option disponible",
+    "dayNames": ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
+    "dayNamesShort": ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."],
+    "dayNamesMin": ["D", "L", "M", "M", "J", "V", "S"],
+    "monthNames": [
+      "janvier",
+      "février",
+      "mars",
+      "avril",
+      "mai",
+      "juin",
+      "juillet",
+      "août",
+      "septembre",
+      "octobre",
+      "novembre",
+      "décembre"
+    ],
+    "monthNamesShort": [
+      "janv.",
+      "févr.",
+      "mars",
+      "avr.",
+      "mai",
+      "juin",
+      "juil.",
+      "août",
+      "sept.",
+      "oct.",
+      "nov.",
+      "déc."
+    ],
+    "aria": {
+      "trueLabel": "Vrai",
+      "falseLabel": "Faux",
+      "nullLabel": "Non sélectionné",
+      "selectAll": "Tous les éléments sélectionnés",
+      "unselectAll": "Tous les éléments désélectionnés",
+      "close": "Fermer",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "navigation": "Navigation",
+      "firstPageLabel": "Première page",
+      "lastPageLabel": "Dernière page",
+      "nextPageLabel": "Page suivante",
+      "prevPageLabel": "Page précédente",
+      "rowsPerPageLabel": "Lignes par page",
+      "jumpToPageDropdownLabel": "Aller à la page (liste)",
+      "jumpToPageInputLabel": "Aller à la page (saisie)",
+      "selectRow": "Ligne sélectionnée",
+      "unselectRow": "Ligne désélectionnée",
+      "expandRow": "Ligne développée",
+      "collapseRow": "Ligne réduite",
+      "showFilterMenu": "Afficher le menu des filtres",
+      "hideFilterMenu": "Masquer le menu des filtres",
+      "filterOperator": "Opérateur de filtre",
+      "filterConstraint": "Condition de filtre"
+    }
+  }
+}

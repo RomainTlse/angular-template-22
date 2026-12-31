@@ -1,20 +1,22 @@
 import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, model, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import type { FormValueControl, ValidationError } from '@angular/forms/signals';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Select } from 'primeng/select';
 
 import { RmFormField } from '../rm-form-field/rm-form-field';
-import { getFormValidationMessages } from '../utils/form-validation-messages';
+import { FormValidationMessages } from '../utils/form-validation-messages';
 import type { RmSelectOption } from '../rm-select/rm-select';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, RmFormField, Select],
+  imports: [FormsModule, RmFormField, Select, TranslocoPipe],
   selector: 'rm-multi-select',
   templateUrl: './rm-multi-select.html',
 })
 export class RmMultiSelect<TValue> implements FormValueControl<TValue[]> {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly formValidationMessages = inject(FormValidationMessages);
   readonly description = input('');
   readonly disabled = input(false);
   readonly errors = input<readonly ValidationError.WithOptionalFieldTree[]>([]);
@@ -24,7 +26,7 @@ export class RmMultiSelect<TValue> implements FormValueControl<TValue[]> {
   readonly label = input.required<string>();
   readonly name = input('');
   readonly options = input<RmSelectOption<TValue>[]>([]);
-  readonly placeholder = input('Sélectionnez une ou plusieurs options');
+  readonly placeholder = input('');
   readonly readonly = input(false);
   readonly required = input(false);
   readonly showClear = input(true);
@@ -45,7 +47,7 @@ export class RmMultiSelect<TValue> implements FormValueControl<TValue[]> {
 
     return ids.join(' ') || null;
   });
-  readonly errorMessages = computed(() => getFormValidationMessages(this.errors()));
+  readonly errorMessages = computed(() => this.formValidationMessages.get(this.errors()));
   readonly multiSelectPassThrough = computed(() => ({
     label: {
       'aria-describedby': this.describedBy() ?? undefined,

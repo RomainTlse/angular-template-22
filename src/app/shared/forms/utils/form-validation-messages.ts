@@ -1,24 +1,39 @@
+import { inject, Injectable } from '@angular/core';
 import type { ValidationError } from '@angular/forms/signals';
+import { TranslocoService } from '@jsverse/transloco';
 
 type FormValidationError = Pick<ValidationError.WithOptionalFieldTree, 'kind' | 'message'>;
 
-const defaultMessages: Record<string, string> = {
-  email: 'Saisissez une adresse e-mail valide.',
-  max: 'La valeur est trop grande.',
-  maxLength: 'La valeur est trop longue.',
-  min: 'La valeur est trop petite.',
-  minLength: 'La valeur est trop courte.',
-  pattern: 'Le format de cette valeur est invalide.',
-  required: 'Ce champ est obligatoire.',
+const validationMessageKeys: Record<string, string> = {
+  email: 'forms.validation.email',
+  max: 'forms.validation.max',
+  maxLength: 'forms.validation.maxLength',
+  min: 'forms.validation.min',
+  minLength: 'forms.validation.minLength',
+  pattern: 'forms.validation.pattern',
+  required: 'forms.validation.required',
 };
 
-export function getFormValidationMessages(errors: readonly FormValidationError[]): string[] {
+export function getFormValidationMessages(
+  errors: readonly FormValidationError[],
+  translate: (key: string) => string,
+): string[] {
   return errors.map(({ kind, message }) => {
     const userMessage = message?.trim();
     if (userMessage !== undefined && userMessage.length > 0) {
       return userMessage;
     }
 
-    return defaultMessages[kind] ?? 'La valeur saisie est invalide.';
+    return translate(validationMessageKeys[kind] ?? 'forms.validation.invalid');
   });
+}
+
+@Injectable({ providedIn: 'root' })
+export class FormValidationMessages {
+  private readonly transloco = inject(TranslocoService);
+
+  get(errors: readonly FormValidationError[]): string[] {
+    this.transloco.activeLang();
+    return getFormValidationMessages(errors, (key) => this.transloco.translate(key));
+  }
 }

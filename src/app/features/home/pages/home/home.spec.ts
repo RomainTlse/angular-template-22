@@ -1,4 +1,6 @@
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { translocoTestingModule } from '../../../../../testing/transloco-testing';
 import { Home } from './home';
 
 describe('Home', () => {
@@ -7,7 +9,7 @@ describe('Home', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Home],
+      imports: [Home, translocoTestingModule()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Home);

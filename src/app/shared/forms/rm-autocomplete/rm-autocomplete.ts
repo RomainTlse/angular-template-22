@@ -5,7 +5,7 @@ import { AutoComplete } from 'primeng/autocomplete';
 import type { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 
 import { RmFormField } from '../rm-form-field/rm-form-field';
-import { getFormValidationMessages } from '../utils/form-validation-messages';
+import { FormValidationMessages } from '../utils/form-validation-messages';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -15,6 +15,7 @@ import { getFormValidationMessages } from '../utils/form-validation-messages';
 })
 export class RmAutocomplete<TValue> implements FormValueControl<TValue | null> {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly formValidationMessages = inject(FormValidationMessages);
   readonly delay = input(300);
   readonly description = input('');
   readonly disabled = input(false);
@@ -49,7 +50,7 @@ export class RmAutocomplete<TValue> implements FormValueControl<TValue | null> {
 
     return ids.join(' ') || null;
   });
-  readonly errorMessages = computed(() => getFormValidationMessages(this.errors()));
+  readonly errorMessages = computed(() => this.formValidationMessages.get(this.errors()));
   readonly inputPassThrough = computed(() => ({
     pcInputText: {
       root: {

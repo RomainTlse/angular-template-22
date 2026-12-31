@@ -5,12 +5,13 @@ import Aura from '@primeuix/themes/aura';
 import { providePrimeNG } from 'primeng/config';
 
 import { NotificationService } from '@core/notifications/services/notification';
+import { translocoTestingModule } from '../testing/transloco-testing';
 import { App } from './app';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [App],
+      imports: [App, translocoTestingModule()],
       providers: [MessageService, providePrimeNG({ theme: { preset: Aura } })],
     }).compileComponents();
   });

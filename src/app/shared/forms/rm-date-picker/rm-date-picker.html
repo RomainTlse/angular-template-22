@@ -9,8 +9,8 @@
   <p-datepicker
     [inputId]="inputId()"
     [ariaLabelledBy]="inputId() + '-label'"
-    [dateFormat]="dateFormat()"
-    [placeholder]="placeholder()"
+    [dateFormat]="dateFormat() || ('primeng.dateFormat' | transloco)"
+    [placeholder]="placeholder() || ('forms.date.placeholder' | transloco)"
     [name]="name() || inputId()"
     [minDate]="minDate()"
     [maxDate]="maxDate()"

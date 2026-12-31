@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { form, FormField, required } from '@angular/forms/signals';
 import { By } from '@angular/platform-browser';
 
+import { translocoTestingModule } from '../../../../testing/transloco-testing';
 import { RmInputText } from './rm-input-text';
 
 @Component({
@@ -22,6 +23,9 @@ class InputTextHost {
 }
 
 describe('RmInputText', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ imports: [translocoTestingModule()] });
+  });
   it('binds its value to Signal Forms and presents accessible validation feedback', () => {
     const fixture = TestBed.createComponent(InputTextHost);
     fixture.detectChanges();

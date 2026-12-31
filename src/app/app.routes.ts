@@ -14,7 +14,7 @@ export const routes: Routes = [
           {
             path: '',
             loadComponent: () => import('./features/home/pages/home/home').then((m) => m.Home),
-            title: 'Accueil',
+            title: 'pages.home.title',
           },
           {
             path: 'a-propos',
@@ -26,7 +26,7 @@ export const routes: Routes = [
       {
         path: '**',
         loadComponent: () => import('./features/not-found/pages/not-found/not-found').then((m) => m.NotFound),
-        title: 'Page introuvable',
+        title: 'pages.notFound.title',
       },
     ],
   },

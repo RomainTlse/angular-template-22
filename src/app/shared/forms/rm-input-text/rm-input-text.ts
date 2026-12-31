@@ -3,7 +3,7 @@ import type { FormValueControl, ValidationError } from '@angular/forms/signals';
 import { InputText } from 'primeng/inputtext';
 
 import { RmFormField } from '../rm-form-field/rm-form-field';
-import { getFormValidationMessages } from '../utils/form-validation-messages';
+import { FormValidationMessages } from '../utils/form-validation-messages';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -13,6 +13,7 @@ import { getFormValidationMessages } from '../utils/form-validation-messages';
 })
 export class RmInputText implements FormValueControl<string> {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly formValidationMessages = inject(FormValidationMessages);
   readonly autocomplete = input('off');
   readonly description = input('');
   readonly disabled = input(false);
@@ -42,7 +43,7 @@ export class RmInputText implements FormValueControl<string> {
 
     return ids.join(' ') || null;
   });
-  readonly errorMessages = computed(() => getFormValidationMessages(this.errors()));
+  readonly errorMessages = computed(() => this.formValidationMessages.get(this.errors()));
 
   focus(options?: FocusOptions): void {
     this.host.nativeElement.querySelector<HTMLInputElement>('input')?.focus(options);

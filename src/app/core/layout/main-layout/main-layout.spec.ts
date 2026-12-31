@@ -2,7 +2,9 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { providePrimeNG } from 'primeng/config';
 
+import { translocoTestingModule } from '../../../../testing/transloco-testing';
 import { MainLayout } from './main-layout';
 
 @Component({ template: '' })
@@ -20,29 +22,34 @@ const render = async (url: string) => {
 const button = (root: HTMLElement, label: string) =>
   root.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`);
 
-describe('MainLayout', () => {
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [
-        provideRouter([
-          {
-            path: '',
-            component: MainLayout,
-            children: [
-              { path: '', component: Page },
-              { path: 'a-propos', component: Page },
-            ],
-          },
-        ]),
-      ],
-    });
+const configureMainLayoutTest = () =>
+  TestBed.configureTestingModule({
+    imports: [translocoTestingModule()],
+    providers: [
+      providePrimeNG(),
+      provideRouter([
+        {
+          path: '',
+          component: MainLayout,
+          children: [
+            { path: '', component: Page },
+            { path: 'a-propos', component: Page },
+          ],
+        },
+      ]),
+    ],
   });
 
-  afterEach(() => {
-    document.body.replaceChildren();
-    document.documentElement.classList.remove('app-dark');
-    localStorage.clear();
-  });
+const resetMainLayoutTest = () => {
+  document.body.replaceChildren();
+  document.documentElement.classList.remove('app-dark');
+  document.documentElement.lang = 'fr';
+  localStorage.clear();
+};
+
+describe('MainLayout', () => {
+  beforeEach(configureMainLayoutTest);
+  afterEach(resetMainLayoutTest);
 
   it('marks only the active link as the current page', async () => {
     const { root } = await render('/a-propos');
@@ -115,8 +122,13 @@ describe('MainLayout', () => {
       expect(opener?.getAttribute('aria-expanded')).toBe('false');
     });
   });
+});
 
-  it('focuses the content from the skip link without navigating', async () => {
+describe('MainLayout skip link', () => {
+  beforeEach(configureMainLayoutTest);
+  afterEach(resetMainLayoutTest);
+
+  it('focuses the content without navigating', async () => {
     const { root } = await render('/a-propos');
     const click = new MouseEvent('click', { bubbles: true, cancelable: true });
 

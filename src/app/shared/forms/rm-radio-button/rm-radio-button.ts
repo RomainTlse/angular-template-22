@@ -4,7 +4,7 @@ import type { FormValueControl, ValidationError } from '@angular/forms/signals';
 import { RadioButton } from 'primeng/radiobutton';
 
 import { RmFormField } from '../rm-form-field/rm-form-field';
-import { getFormValidationMessages } from '../utils/form-validation-messages';
+import { FormValidationMessages } from '../utils/form-validation-messages';
 
 export interface RmRadioOption<TValue> {
   readonly disabled?: boolean;
@@ -20,6 +20,7 @@ export interface RmRadioOption<TValue> {
 })
 export class RmRadioButton<TValue> implements FormValueControl<TValue | null> {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly formValidationMessages = inject(FormValidationMessages);
   readonly description = input('');
   readonly disabled = input(false);
   readonly errors = input<readonly ValidationError.WithOptionalFieldTree[]>([]);
@@ -47,7 +48,7 @@ export class RmRadioButton<TValue> implements FormValueControl<TValue | null> {
 
     return ids.join(' ') || null;
   });
-  readonly errorMessages = computed(() => getFormValidationMessages(this.errors()));
+  readonly errorMessages = computed(() => this.formValidationMessages.get(this.errors()));
 
   focus(options?: FocusOptions): void {
     this.host.nativeElement.querySelector<HTMLInputElement>('input[type="radio"]')?.focus(options);

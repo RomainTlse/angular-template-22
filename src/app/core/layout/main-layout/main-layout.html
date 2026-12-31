@@ -3,7 +3,7 @@
   href="#main-content"
   (click)="skipToContent($event)"
 >
-  Aller au contenu
+  {{ 'navigation.skipToContent' | transloco }}
 </a>
 
 <ng-template #menu let-compact="compact">
@@ -17,11 +17,11 @@
           routerLinkActive
           ariaCurrentWhenActive="page"
           [routerLinkActiveOptions]="{ exact: link.exact }"
-          [attr.title]="compact ? link.label : null"
+          [attr.title]="compact ? (link.labelKey | transloco) : null"
           (click)="drawerOpen.set(false)"
         >
           <i class="pi {{ link.icon }}" aria-hidden="true"></i>
-          <span [class.sr-only]="compact">{{ link.label }}</span>
+          <span [class.sr-only]="compact">{{ link.labelKey | transloco }}</span>
         </a>
       </li>
     }
@@ -41,7 +41,7 @@
       [text]="true"
       [rounded]="true"
       [iconOnly]="true"
-      aria-label="Ouvrir le menu"
+      [attr.aria-label]="'navigation.openMenu' | transloco"
       [attr.aria-expanded]="drawerOpen()"
       (click)="drawerOpen.set(true)"
     >
@@ -56,13 +56,13 @@
       [rounded]="true"
       [iconOnly]="true"
       aria-controls="main-navigation"
-      [attr.aria-label]="collapsed() ? 'Déployer le menu' : 'Réduire le menu'"
+      [attr.aria-label]="(collapsed() ? 'navigation.expandMenu' : 'navigation.collapseMenu') | transloco"
       [attr.aria-expanded]="!collapsed()"
       (click)="collapsed.set(!collapsed())"
     >
       <i class="pi pi-bars" aria-hidden="true"></i>
     </button>
-    <span class="font-heading text-lg font-bold">{{ applicationName }}</span>
+    <span class="font-heading text-lg font-bold">{{ 'application.name' | transloco }}</span>
     <button
       pButton
       type="button"
@@ -71,7 +71,25 @@
       [text]="true"
       [rounded]="true"
       [iconOnly]="true"
-      [attr.aria-label]="theme.isDark() ? 'Activer le thème clair' : 'Activer le thème sombre'"
+      [attr.aria-label]="
+        (language.activeLanguage() === 'fr' ? 'language.switchToEnglish' : 'language.switchToFrench') | transloco
+      "
+      [attr.title]="
+        (language.activeLanguage() === 'fr' ? 'language.switchToEnglish' : 'language.switchToFrench') | transloco
+      "
+      (click)="toggleLanguage()"
+    >
+      <span aria-hidden="true">{{ language.activeLanguage() === 'fr' ? '🇫🇷' : '🇬🇧' }}</span>
+    </button>
+    <button
+      pButton
+      type="button"
+      severity="secondary"
+      class="text-rm-ink"
+      [text]="true"
+      [rounded]="true"
+      [iconOnly]="true"
+      [attr.aria-label]="(theme.isDark() ? 'navigation.enableLightTheme' : 'navigation.enableDarkTheme') | transloco"
       (click)="theme.toggle()"
     >
       <i class="pi" [class.pi-sun]="theme.isDark()" [class.pi-moon]="!theme.isDark()" aria-hidden="true"></i>
@@ -82,7 +100,7 @@
     <nav
       id="main-navigation"
       class="border-rm-border bg-rm-sidebar hidden shrink-0 border-r md:block"
-      aria-label="Navigation principale"
+      [attr.aria-label]="'navigation.main' | transloco"
       [style.width]="collapsed() ? 'var(--rm-sidebar-collapsed-width)' : 'var(--rm-sidebar-width)'"
     >
       <div class="sticky top-(--rm-header-height)">
@@ -99,13 +117,13 @@
 </div>
 
 <p-drawer
-  header="Menu"
-  ariaCloseLabel="Fermer le menu"
+  [header]="'navigation.menu' | transloco"
+  [ariaCloseLabel]="'navigation.closeMenu' | transloco"
   [visible]="drawerOpen()"
   (visibleChange)="drawerOpen.set($event)"
   (onHide)="restoreFocus()"
 >
-  <nav aria-label="Navigation principale">
+  <nav [attr.aria-label]="'navigation.main' | transloco">
     <ng-container [ngTemplateOutlet]="menu" [ngTemplateOutletContext]="{ compact: false }" />
   </nav>
 </p-drawer>

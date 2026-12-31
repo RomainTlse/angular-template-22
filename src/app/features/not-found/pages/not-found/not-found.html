@@ -1,5 +1,5 @@
 <section class="flex flex-col items-start gap-4">
-  <h1>Page introuvable</h1>
-  <p>L'adresse demandée n'existe pas ou a été déplacée.</p>
-  <a routerLink="/">Retourner à l’accueil</a>
+  <h1>{{ 'pages.notFound.title' | transloco }}</h1>
+  <p>{{ 'pages.notFound.description' | transloco }}</p>
+  <a routerLink="/">{{ 'pages.notFound.backHome' | transloco }}</a>
 </section>

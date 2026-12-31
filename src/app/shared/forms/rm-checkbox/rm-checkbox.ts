@@ -4,7 +4,7 @@ import type { FormCheckboxControl, ValidationError } from '@angular/forms/signal
 import { Checkbox } from 'primeng/checkbox';
 
 import { RmFormField } from '../rm-form-field/rm-form-field';
-import { getFormValidationMessages } from '../utils/form-validation-messages';
+import { FormValidationMessages } from '../utils/form-validation-messages';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -14,6 +14,7 @@ import { getFormValidationMessages } from '../utils/form-validation-messages';
 })
 export class RmCheckbox implements FormCheckboxControl {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly formValidationMessages = inject(FormValidationMessages);
   readonly checked = model.required<boolean>();
   readonly description = input('');
   readonly disabled = input(false);
@@ -40,7 +41,7 @@ export class RmCheckbox implements FormCheckboxControl {
 
     return ids.join(' ') || null;
   });
-  readonly errorMessages = computed(() => getFormValidationMessages(this.errors()));
+  readonly errorMessages = computed(() => this.formValidationMessages.get(this.errors()));
   readonly checkboxPassThrough = computed(() => ({
     input: {
       'aria-describedby': this.describedBy() ?? undefined,

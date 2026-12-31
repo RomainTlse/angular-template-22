@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { form, FormField, required } from '@angular/forms/signals';
 import { By } from '@angular/platform-browser';
 
+import { translocoTestingModule } from '../../../../testing/transloco-testing';
 import { RmAutocomplete } from './rm-autocomplete';
 
 @Component({
@@ -26,6 +27,9 @@ class AutocompleteHost {
 }
 
 describe('RmAutocomplete', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ imports: [translocoTestingModule()] });
+  });
   it('connects the PrimeNG combobox to Signal Forms and accessible field messages', () => {
     const fixture = TestBed.createComponent(AutocompleteHost);
     fixture.detectChanges();
