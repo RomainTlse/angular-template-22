@@ -137,6 +137,10 @@ L'audit des écrans et de la navigation existants, les dimensions vérifiées et
 
 Les conventions Angular Signal Forms et les contrôles partagés `rm-` sont décrits dans [l'architecture des formulaires](docs/architecture/forms.md).
 
+## Gestion d’état
+
+Les conventions d’utilisation des Signals Angular et de NgRx Signal Store, avec un exemple feature-local testable, sont décrites dans [l’architecture de gestion d’état](docs/architecture/state-management.md).
+
 ## Internationalisation
 
 L’application propose le français et l’anglais, avec changement de langue persistant et traductions PrimeNG synchronisées. Voir les [conventions d’internationalisation](docs/architecture/internationalization.md).

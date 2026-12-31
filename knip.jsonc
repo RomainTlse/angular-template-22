@@ -5,6 +5,8 @@
     "scripts/start-dev.mjs",
     // Contrats publics disponibles pour les futurs services métier.
     "src/app/core/http/models/api-response.ts",
+    // Exemple d'architecture de store NgRx Signal feature-local.
+    "src/app/features/demo-items/data-access/demo-items.store.ts",
   ],
   // Copié comme asset Angular uniquement pour la configuration mocks.
   "ignore": ["src/mocks/mockServiceWorker.js"],

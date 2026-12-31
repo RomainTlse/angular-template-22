@@ -1,8 +1,8 @@
 import { delay, http, HttpResponse } from 'msw';
 
 import type { ApiPage } from '@core/http/models/api-response';
+import type { DemoItem } from '../../app/features/demo-items/models/demo-item';
 import { demoItems } from '../data/demo-items';
-import type { DemoItem } from '../data/demo-items';
 
 const errorStatuses = new Set([400, 401, 403, 404, 500]);
 

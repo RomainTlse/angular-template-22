@@ -1,7 +1,4 @@
-export interface DemoItem {
-  id: number;
-  name: string;
-}
+import type { DemoItem } from '../../app/features/demo-items/models/demo-item';
 
 export const demoItems: readonly DemoItem[] = [
   { id: 1, name: 'Alpha' },
