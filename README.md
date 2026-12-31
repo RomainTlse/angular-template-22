@@ -145,6 +145,19 @@ Les conventions d’utilisation des Signals Angular et de NgRx Signal Store, ave
 
 L’application propose le français et l’anglais, avec changement de langue persistant et traductions PrimeNG synchronisées. Voir les [conventions d’internationalisation](docs/architecture/internationalization.md).
 
+## Déploiement Docker
+
+L’image multi-stage sert le build Angular avec Nginx non-root sur le port `8080`. La configuration runtime est validée et générée au démarrage, ce qui permet d’utiliser la même image en préproduction et en production. Voir [Docker et configuration runtime](docs/architecture/runtime-configuration.md#9-docker-nginx-et-déploiement).
+
+```bash
+cp .env.docker.example .env
+# Remplacer les URL d’exemple dans .env avant un déploiement réel.
+docker compose up --build -d
+docker compose ps
+```
+
+Le conteneur n’embarque pas l’API ; les URL doivent pointer vers des API accessibles par le navigateur. Les valeurs de `app-config.json`, dont `PRIMEUI_LICENSE`, sont publiques côté client.
+
 ## Erreurs et notifications
 
 Les couleurs, polices et thèmes PrimeNG et Tailwind proviennent des mêmes tokens. Voir le [design system `rm-`](docs/architecture/design-system.md).

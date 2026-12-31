@@ -1,0 +1,28 @@
+services:
+  web:
+    build:
+      context: .
+      secrets:
+        - corporate-ca
+    image: angular-template-v22:local
+    init: true
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - '${WEB_PORT:-8080}:8080'
+    environment:
+      APP_ENVIRONMENT: '${APP_ENVIRONMENT:-prod}'
+      API_BASE_URL: '${API_BASE_URL:?Set API_BASE_URL in .env}'
+      NEST_API_BASE_URL: '${NEST_API_BASE_URL:-}'
+      PRIMEUI_LICENSE: '${PRIMEUI_LICENSE:-}'
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m,mode=1777
+      - /usr/share/nginx/html/config:rw,noexec,nosuid,size=1m,uid=101,gid=101,mode=0755
+
+secrets:
+  corporate-ca:
+    file: '${CORPORATE_CA_CERT_FILE:-/dev/null}'

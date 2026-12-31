@@ -4,6 +4,9 @@
 /dist
 /storybook-static
 /public/config/app-config.local.json
+/.env
+/.env.*
+!/.env.docker.example
 /tmp
 /out-tsc
 /bazel-out

@@ -2,13 +2,13 @@
 
 > Projet : `angular-template-v22`  
 > Issue : **#10**  
-> État : configuration Angular et script de préparation du build opérationnels ; intégration Docker/Nginx encore à réaliser.
+> État : configuration Angular, script de préparation du build et déploiement Docker/Nginx opérationnels.
 
 ## 1. Objectif
 
 Le template Angular charge sa configuration applicative depuis un fichier JSON **au démarrage**, plutôt que d'intégrer les valeurs propres à chaque environnement dans le bundle JavaScript. Cela permet de conserver un build Angular commun et de sélectionner les paramètres publics au moment du déploiement.
 
-**Attention :** le mécanisme actuel copie un fichier JSON dans `dist` après compilation. La réutilisation d'une **même image Docker** entre environnements n'est pas encore démontrée ; elle nécessitera une injection au démarrage du conteneur.
+Le déploiement Docker conserve un build Angular unique et génère le JSON propre à l’environnement au démarrage du conteneur. Le même identifiant d’image peut donc être utilisé en préproduction et en production avec des variables publiques différentes.
 
 ## 2. Environnements
 
@@ -156,21 +156,58 @@ Les commandes de build, tests et lint du projet doivent également réussir avan
 - La validation côté frontend améliore la robustesse mais ne remplace pas la validation des requêtes et des permissions côté backend.
 - Vérifier les fichiers JSON et l'historique Git avant publication pour éviter d'exposer des secrets accidentellement.
 
-## 9. Docker, Nginx et cache : travail restant
+## 9. Docker, Nginx et déploiement
 
-L'objectif cible est de construire **une image Docker unique** contenant les fichiers statiques Angular, puis de fournir le JSON propre à l'environnement **au démarrage du conteneur** (par exemple à partir de variables publiques validées ou d'un fichier monté). Ne pas reconstruire l'image pour changer l'URL d'API.
+Le `Dockerfile` construit les assets Angular en multi-stage avec Node 26, puis les sert avec Nginx sur le port `8080`. L’image finale ne contient ni Node.js, ni les dépendances npm, ni les sources de l’application. Nginx s’exécute avec l’UID/GID `101`, sans capacités Linux ajoutées.
 
-Points à implémenter et tester :
+`docker/entrypoint.sh` valide et écrit `config/app-config.json` avant de lancer Nginx. Variables acceptées :
 
-1. Script d'entrée du conteneur générant ou copiant `config/app-config.json` avant le démarrage de Nginx.
-2. Validation des variables d'entrée et arrêt explicite du conteneur si elles sont invalides.
-3. Configuration Nginx servant `/config/app-config.json` avec une politique de cache adaptée, par exemple `Cache-Control: no-store` ; ne pas appliquer cette règle indistinctement aux assets versionnés.
-4. Vérification que le même identifiant d'image fonctionne avec deux configurations distinctes, sans rebuild.
-5. Test d'un redémarrage et d'une mise à jour de configuration pour éviter la persistance de valeurs obsolètes.
+- `APP_ENVIRONMENT` : `preprod` ou `prod`.
+- `API_BASE_URL` : URL HTTP(S) non vide, obligatoire.
+- `NEST_API_BASE_URL` : URL HTTP(S) facultative.
+- `PRIMEUI_LICENSE` : chaîne facultative correspondant au format de la licence PrimeUI.
 
-**Ces éléments sont des exigences futures, pas des fonctionnalités déjà validées.**
+Les URL locales (`localhost`, `127.0.0.1`, `::1`) sont rejetées hors développement. Les valeurs sont contrôlées avant insertion dans le JSON ; les guillemets, antislashs, espaces et caractères non encodés sont refusés. Une configuration invalide fait échouer le démarrage avant Nginx.
 
-## 10. Checklist de validation avant clôture de l'issue #10
+Nginx sert le fallback Angular pour les routes directes et actualisées, renvoie `/healthz` pour le health check, désactive le cache de `index.html` et du JSON runtime, et réserve le cache immutable d’un an aux fichiers JavaScript/CSS versionnés. Les fichiers d’assets non versionnés ont un cache de sept jours. La compression gzip et des en-têtes HTTP de sécurité sont activés ; aucune politique CSP n’est imposée afin de ne pas casser les composants dynamiques sans audit dédié.
+
+`compose.yaml` utilise un système de fichiers racine en lecture seule, abandonne toutes les capacités et monte `/tmp` ainsi que le répertoire de configuration runtime en `tmpfs`. Le conteneur ne lance pas l’API : configurez ses URL avec des adresses accessibles depuis le navigateur.
+
+Le stage Nginx applique `apk upgrade` pour intégrer les mises à jour de sécurité disponibles au moment du build. Si le build se fait derrière un proxy TLS d’entreprise, définir `CORPORATE_CA_CERT_FILE` dans `.env` avec le chemin du bundle CA PEM fourni par l’IT. Compose le passe comme secret BuildKit temporaire ; le certificat est retiré du bundle modifié avant la fin de la couche et n’est pas copié dans l’image finale. Ne désactivez pas la vérification TLS.
+
+Préparer la configuration locale et démarrer le site :
+
+```bash
+cp .env.docker.example .env
+# Éditer .env : remplacer les domaines example.com et définir PRIMEUI_LICENSE si nécessaire.
+docker compose up --build -d
+docker compose ps
+docker compose logs web
+```
+
+L’image peut aussi être construite et démarrée sans Compose :
+
+```bash
+docker build -t angular-template-v22:local .
+docker run --rm -p 8080:8080 \
+  -e APP_ENVIRONMENT=prod \
+  -e API_BASE_URL=https://api.example.com/api \
+  angular-template-v22:local
+```
+
+Dans ce cas, ajouter des montages `tmpfs` sur `/tmp` et `/usr/share/nginx/html/config` si le système de fichiers du conteneur est en lecture seule.
+
+Contrôles disponibles :
+
+```bash
+curl -i http://localhost:8080/healthz
+curl -i http://localhost:8080/a-propos
+curl -i http://localhost:8080/config/app-config.json
+```
+
+Le workflow `.github/workflows/docker-image.yml` construit l’image et lance Trivy sur les vulnérabilités `HIGH` et `CRITICAL` lors des pushes vers `main`/`develop` et sur déclenchement manuel. L’action Trivy est épinglée à un SHA complet. Localement, les tests du script runtime sont inclus dans `npm run test:scripts`.
+
+## 10. Checklist de validation de la configuration runtime
 
 - [x] Trois environnements principaux définis.
 - [x] Configuration JSON chargée au démarrage Angular.
@@ -179,10 +216,11 @@ Points à implémenter et tester :
 - [x] Knip configuré et vérifié localement.
 - [x] Documentation du fonctionnement actuel rédigée.
 - [ ] Vérifier formellement l'absence de secrets dans les configurations réelles.
-- [ ] Injecter le JSON au démarrage du conteneur Docker.
-- [ ] Configurer et vérifier Nginx, notamment les en-têtes de cache.
-- [ ] Démontrer le déploiement de la même image Docker sur plusieurs environnements.
-- [ ] Valider les critères d'acceptation restants dans la CI ou un test de déploiement.
+- [x] Injecter le JSON au démarrage du conteneur Docker.
+- [x] Configurer Nginx et vérifier les politiques de cache.
+- [x] Tester plusieurs configurations avec le même script et sans rebuild des assets.
+- [x] Ajouter les contrôles d’image Trivy à la CI.
+- [ ] Vérifier formellement l'absence de secrets dans les configurations réelles de déploiement.
 
 ## 11. Dépannage rapide
 
