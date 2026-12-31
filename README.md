@@ -129,6 +129,10 @@ Les tests démarrent leur propre serveur sur le port `4300` : le serveur de dév
 
 Les pages sont chargées à la demande, les titres sont centralisés et les adresses inconnues affichent une page 404. Voir les [conventions de routing](docs/architecture/routing.md), dont la configuration serveur nécessaire au rechargement d'une route.
 
+## Accessibilité et responsive
+
+L'audit des écrans et de la navigation existants, les dimensions vérifiées et les limites des contrôles sont décrits dans [l'architecture accessibilité et responsive](docs/architecture/accessibility-responsive.md).
+
 ## Erreurs et notifications
 
 Les couleurs, polices et thèmes PrimeNG et Tailwind proviennent des mêmes tokens. Voir le [design system `rm-`](docs/architecture/design-system.md).
