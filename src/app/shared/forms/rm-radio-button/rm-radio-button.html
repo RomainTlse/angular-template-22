@@ -1,0 +1,29 @@
+<rm-form-field
+  [description]="description()"
+  [errorMessages]="errorMessages()"
+  [group]="true"
+  [inputId]="inputId()"
+  [label]="label()"
+  [required]="required()"
+  [showErrors]="showErrors()"
+>
+  <div class="grid gap-3">
+    @for (option of options(); track option.value; let index = $index) {
+      <div class="flex items-center gap-3">
+        <p-radiobutton
+          [inputId]="optionId(index)"
+          [name]="name() || inputId()"
+          [value]="option.value"
+          [disabled]="disabled() || readonly() || option.disabled === true"
+          [required]="required()"
+          [ngModel]="value()"
+          [ngModelOptions]="{ standalone: true }"
+          [pt]="{ input: { 'aria-describedby': describedBy() || undefined } }"
+          (ngModelChange)="updateValue($event)"
+          (onBlur)="touch.emit()"
+        />
+        <label [for]="optionId(index)" [id]="optionId(index) + '-label'">{{ option.label }}</label>
+      </div>
+    }
+  </div>
+</rm-form-field>

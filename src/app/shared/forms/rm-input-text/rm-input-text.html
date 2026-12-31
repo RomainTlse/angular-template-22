@@ -1,0 +1,27 @@
+<rm-form-field
+  [description]="description()"
+  [errorMessages]="errorMessages()"
+  [inputId]="inputId()"
+  [label]="label()"
+  [required]="required()"
+  [showErrors]="showErrors()"
+>
+  <input
+    pInputText
+    [id]="inputId()"
+    [type]="type()"
+    [value]="value()"
+    [disabled]="disabled()"
+    [readOnly]="readonly()"
+    [required]="required()"
+    [attr.name]="name() || null"
+    [attr.autocomplete]="autocomplete()"
+    [attr.placeholder]="placeholder() || null"
+    [attr.aria-invalid]="showErrors() ? 'true' : null"
+    [attr.aria-describedby]="describedBy()"
+    [invalid]="showErrors()"
+    class="w-full"
+    (blur)="touch.emit()"
+    (input)="updateValue($event)"
+  />
+</rm-form-field>

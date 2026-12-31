@@ -133,6 +133,10 @@ Les pages sont chargées à la demande, les titres sont centralisés et les adre
 
 L'audit des écrans et de la navigation existants, les dimensions vérifiées et les limites des contrôles sont décrits dans [l'architecture accessibilité et responsive](docs/architecture/accessibility-responsive.md).
 
+## Formulaires
+
+Les conventions Angular Signal Forms et les contrôles partagés `rm-` sont décrits dans [l'architecture des formulaires](docs/architecture/forms.md).
+
 ## Erreurs et notifications
 
 Les couleurs, polices et thèmes PrimeNG et Tailwind proviennent des mêmes tokens. Voir le [design system `rm-`](docs/architecture/design-system.md).

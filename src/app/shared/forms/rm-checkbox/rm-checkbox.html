@@ -1,0 +1,23 @@
+<rm-form-field
+  [description]="description()"
+  [errorMessages]="errorMessages()"
+  [inputId]="inputId()"
+  [label]="label()"
+  [required]="required()"
+  [showErrors]="showErrors()"
+>
+  <p-checkbox
+    [inputId]="inputId()"
+    [ariaLabelledBy]="inputId() + '-label'"
+    [name]="name() || inputId()"
+    [disabled]="disabled() || readonly()"
+    [required]="required()"
+    [invalid]="showErrors()"
+    [pt]="checkboxPassThrough()"
+    [binary]="true"
+    [ngModel]="checked()"
+    [ngModelOptions]="{ standalone: true }"
+    (ngModelChange)="checked.set($event)"
+    (onBlur)="touch.emit()"
+  />
+</rm-form-field>

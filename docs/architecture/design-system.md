@@ -63,6 +63,7 @@ PrimeIcons (`<i class="pi pi-home" aria-hidden="true"></i>`). Une icône seule d
 - Personnaliser PrimeNG dans `rm-preset.ts`, pas par surcharge de ses classes CSS.
 - Ne pas ré-encapsuler un composant PrimeNG sans comportement propre à ajouter.
 - Les composants personnalisés utilisent le sélecteur `rm-` et des fichiers sans suffixe.
+- Les contrôles partagés de formulaire `rm-` ajoutent la liaison Signal Forms, le label, les descriptions et les erreurs accessibles ; voir [les conventions de formulaires](forms.md).
 
 ## États des composants
 

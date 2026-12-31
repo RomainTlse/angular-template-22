@@ -1,0 +1,31 @@
+<rm-form-field
+  [description]="description()"
+  [errorMessages]="errorMessages()"
+  [inputId]="inputId()"
+  [label]="label()"
+  [required]="required()"
+  [showErrors]="showErrors()"
+>
+  <p-select
+    [multiple]="true"
+    [inputId]="inputId()"
+    [ariaLabelledBy]="inputId() + '-label'"
+    [options]="options()"
+    optionLabel="label"
+    optionValue="value"
+    optionDisabled="disabled"
+    [placeholder]="placeholder()"
+    [name]="name() || inputId()"
+    [filter]="filter()"
+    [showClear]="showClear()"
+    [disabled]="disabled()"
+    [readonly]="readonly()"
+    [invalid]="showErrors()"
+    [pt]="multiSelectPassThrough()"
+    [ngModel]="value()"
+    [ngModelOptions]="{ standalone: true }"
+    fluid
+    (ngModelChange)="updateValue($event)"
+    (onBlur)="touch.emit()"
+  />
+</rm-form-field>

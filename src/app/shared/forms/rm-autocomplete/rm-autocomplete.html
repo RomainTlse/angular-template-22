@@ -1,0 +1,32 @@
+<rm-form-field
+  [description]="description()"
+  [errorMessages]="errorMessages()"
+  [inputId]="inputId()"
+  [label]="label()"
+  [required]="required()"
+  [showErrors]="showErrors()"
+>
+  <p-autocomplete
+    [inputId]="inputId()"
+    [ariaLabelledBy]="inputId() + '-label'"
+    [suggestions]="suggestions()"
+    [optionLabel]="optionLabel()"
+    [placeholder]="placeholder() || undefined"
+    [name]="name()"
+    [delay]="delay()"
+    [minQueryLength]="minQueryLength()"
+    [forceSelection]="forceSelection()"
+    [showClear]="showClear()"
+    [disabled]="disabled()"
+    [readonly]="readonly()"
+    [required]="required()"
+    [invalid]="showErrors()"
+    [pt]="inputPassThrough()"
+    [ngModel]="value()"
+    [ngModelOptions]="{ standalone: true }"
+    fluid
+    (ngModelChange)="updateValue($event)"
+    (completeMethod)="searchRequested.emit($event)"
+    (onBlur)="touch.emit()"
+  />
+</rm-form-field>

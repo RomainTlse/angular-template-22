@@ -1,0 +1,38 @@
+<div
+  class="grid gap-2"
+  [attr.role]="group() ? 'radiogroup' : null"
+  [attr.aria-labelledby]="group() ? inputId() + '-label' : null"
+  [attr.aria-describedby]="group() ? describedBy() : null"
+  [attr.aria-invalid]="group() && hasErrors() ? 'true' : null"
+  [attr.aria-required]="group() && required() ? 'true' : null"
+>
+  @if (group()) {
+    <span [id]="inputId() + '-label'" class="font-medium text-rm-text-primary">
+      {{ label() }}
+      @if (required()) {
+        <span aria-hidden="true" class="text-rm-danger">*</span>
+      }
+    </span>
+  } @else {
+    <label [for]="inputId()" [id]="inputId() + '-label'" class="font-medium text-rm-text-primary">
+      {{ label() }}
+      @if (required()) {
+        <span aria-hidden="true" class="text-rm-danger">*</span>
+      }
+    </label>
+  }
+
+  <ng-content />
+
+  @if (description().trim()) {
+    <small [id]="inputId() + '-description'" class="text-rm-text-secondary">{{ description() }}</small>
+  }
+
+  @if (hasErrors()) {
+    <ul [id]="inputId() + '-errors'" class="grid gap-1 text-sm text-rm-danger" role="alert">
+      @for (message of errorMessages(); track $index) {
+        <li>{{ message }}</li>
+      }
+    </ul>
+  }
+</div>

@@ -1,0 +1,30 @@
+<rm-form-field
+  [description]="description()"
+  [errorMessages]="errorMessages()"
+  [inputId]="inputId()"
+  [label]="label()"
+  [required]="required()"
+  [showErrors]="showErrors()"
+>
+  <p-datepicker
+    [inputId]="inputId()"
+    [ariaLabelledBy]="inputId() + '-label'"
+    [dateFormat]="dateFormat()"
+    [placeholder]="placeholder()"
+    [name]="name() || inputId()"
+    [minDate]="minDate()"
+    [maxDate]="maxDate()"
+    [showIcon]="showIcon()"
+    [showClear]="showClear()"
+    [disabled]="disabled()"
+    [readonlyInput]="readonly()"
+    [required]="required()"
+    [invalid]="showErrors()"
+    [pt]="datePickerPassThrough()"
+    [ngModel]="value()"
+    [ngModelOptions]="{ standalone: true }"
+    fluid
+    (ngModelChange)="updateValue($event)"
+    (onBlur)="touch.emit()"
+  />
+</rm-form-field>
